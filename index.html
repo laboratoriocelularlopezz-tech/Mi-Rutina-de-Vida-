@@ -2,8 +2,11 @@
  <html lang="es">
  <head>
      <meta charset="UTF-8">
-     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <title>Mi Rutina y Calendario</title>
+     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+     <meta name="apple-mobile-web-app-capable" content="yes">
+     <meta name="apple-mobile-web-app-status-bar-style" content="default">
+     <meta name="apple-mobile-web-app-title" content="Mi Rutina">
+     <title>Mi Rutina Diaria</title>
      <script src="https://cdn.tailwindcss.com"></script>
      <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
      <script>
@@ -14,202 +17,496 @@
                          fondo: '#F9FAFB',
                          tarjeta: '#FFFFFF',
                          texto: '#1F2937',
-                         primario: '#3B82F6',
-                         secundario: '#E5E7EB',
-                         natacion: '#0EA5E9',
-                         gym: '#EF4444',
-                         guardia: '#F59E0B',
-                         casa: '#EC4899',
-                         pagos: '#10B981'
-                     }
+                         primario: '#EC4899', // Rosa pastel
+                         manana: '#FFF8E6',
+                         tarde: '#E6F0FF',
+                         noche: '#F3E8FF'
+                     },
+                     fontFamily: {
+                         sans: ['Inter', 'system-ui', 'sans-serif'],
+                     },
                  }
              }
          }
      </script>
-     <style>
-         body {
-             background-color: #F9FAFB;
-             color: #1F2937;
-             font-size: 18px;
-         }
-         .tab-btn {
-             transition: all 0.3s ease;
-         }
-         .tab-btn.active {
-             background-color: #3B82F6;
-             color: white;
-             box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
-         }
-         .tab-content {
-             display: none;
-         }
-         .tab-content.active {
-             display: block;
-         }
-         .card {
-             background: white;
-             border-radius: 1.5rem;
-             box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-         }
-         input[type="checkbox"] {
-             width: 24px;
-             height: 24px;
-             cursor: pointer;
+     <style type="text/tailwindcss">
+         @layer utilities {
+             .content-auto {
+                 content-visibility: auto;
+             }
+             .tab-active {
+                 @apply bg-primario text-white shadow-md;
+             }
+             .check-item {
+                 @apply flex items-center gap-3 p-3 rounded-xl mb-2 bg-gray-50 hover:bg-gray-100 transition-all;
+             }
+             .check-input {
+                 @apply w-6 h-6 rounded border-gray-300 text-primario focus:ring-primario cursor-pointer;
+             }
+             .btn {
+                 @apply px-4 py-2 rounded-xl font-medium transition-all shadow-sm hover:shadow active:scale-95;
+             }
+             .card {
+                 @apply bg-tarjeta rounded-2xl shadow-md p-5 mb-4;
+             }
          }
      </style>
  </head>
- <body class="p-4 max-w-lg mx-auto">
+ <body class="bg-fondo text-texto min-h-screen font-sans text-lg">
      <!-- Encabezado -->
-     <header class="text-center mb-6">
-         <h1 class="text-2xl font-bold flex items-center justify-center gap-2">
-             <i class="fa fa-calendar"></i> Mi Rutina y Calendario
-         </h1>
-         <p id="fecha-actual" class="text-gray-600 mt-1"></p>
+     <header class="bg-primario/10 p-4 rounded-b-3xl shadow-sm">
+         <div class="max-w-lg mx-auto">
+             <h1 id="saludo" class="text-2xl font-bold mb-1">¡Hola!</h1>
+             <p id="fecha-actual" class="text-gray-600"></p>
+         </div>
      </header>
-     <!-- Pestañas -->
-     <div class="flex flex-wrap gap-2 mb-6">
-         <button class="tab-btn active px-4 py-2 rounded-full font-semibold bg-secundario" data-tab="rutina">Rutina</button>
-         <button class="tab-btn px-4 py-2 rounded-full font-semibold bg-secundario" data-tab="natacion">Natación</button>
-         <button class="tab-btn px-4 py-2 rounded-full font-semibold bg-secundario" data-tab="gym">Gym</button>
-         <button class="tab-btn px-4 py-2 rounded-full font-semibold bg-secundario" data-tab="guardia">Guardia</button>
-         <button class="tab-btn px-4 py-2 rounded-full font-semibold bg-secundario" data-tab="casa">Casa</button>
-         <button class="tab-btn px-4 py-2 rounded-full font-semibold bg-secundario" data-tab="pagos">Pagos</button>
-     </div>
-     <!-- RUTINA -->
-     <div id="rutina" class="tab-content active">
-         <div class="card p-6 mb-4">
-             <h2 class="text-xl font-bold mb-4 flex items-center gap-2"><i class="fa fa-home"></i> Revisar antes de salir</h2>
-             <div class="space-y-4">
-                 <label class="flex items-center gap-3 cursor-pointer">
-                     <input type="checkbox">
-                     <span>Desconectar energía del negocio</span>
-                 </label>
-                 <label class="flex items-center gap-3 cursor-pointer">
-                     <input type="checkbox" checked>
-                     <span>Estufa: 4 comales apagados</span>
-                 </label>
-                 <label class="flex items-center gap-3 cursor-pointer">
-                     <input type="checkbox" checked>
-                     <span>Luces y aparatos apagados</span>
-                 </label>
-             </div>
-             <button class="w-full mt-6 bg-primario text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2">
-                 <i class="fa fa-check-square"></i> Guardar día completo
+     <!-- Navegación de Pestañas -->
+     <nav class="sticky top-0 z-50 bg-fondo/95 backdrop-blur-sm shadow-sm">
+         <div class="max-w-lg mx-auto flex overflow-x-auto gap-1 p-2 scrollbar-hide">
+             <button data-tab="inicio" class="tab-btn tab-active px-4 py-2 rounded-xl whitespace-nowrap font-medium">
+                 <i class="fa fa-home mr-1"></i> Inicio
+             </button>
+             <button data-tab="casa" class="tab-btn px-4 py-2 rounded-xl whitespace-nowrap font-medium bg-gray-100">
+                 <i class="fa fa-home mr-1"></i> Casa
+             </button>
+             <button data-tab="rutina" class="tab-btn px-4 py-2 rounded-xl whitespace-nowrap font-medium bg-gray-100">
+                 <i class="fa fa-calendar-check-o mr-1"></i> Rutina
+             </button>
+             <button data-tab="pagos" class="tab-btn px-4 py-2 rounded-xl whitespace-nowrap font-medium bg-gray-100">
+                 <i class="fa fa-credit-card mr-1"></i> Pagos
+             </button>
+             <button data-tab="calendario" class="tab-btn px-4 py-2 rounded-xl whitespace-nowrap font-medium bg-gray-100">
+                 <i class="fa fa-calendar mr-1"></i> Calendario
+             </button>
+             <button data-tab="compras" class="tab-btn px-4 py-2 rounded-xl whitespace-nowrap font-medium bg-gray-100">
+                 <i class="fa fa-shopping-cart mr-1"></i> Compras
              </button>
          </div>
-     </div>
-     <!-- NATACIÓN -->
-     <div id="natacion" class="tab-content">
-         <div class="card p-6">
-             <h2 class="text-xl font-bold mb-4 text-natacion"><i class="fa fa-tint"></i> Natación</h2>
-             <p class="mb-2">📅 Miércoles y Viernes: 8:00 - 9:00 AM</p>
-             <p class="mb-4">⏰ Alarma: 6:45 AM | Salida: 7:10 AM máximo</p>
-             <h3 class="font-semibold mb-2">Mochila:</h3>
-             <ul class="space-y-2">
-                 <li class="flex items-center gap-2"><input type="checkbox"> Traje de baño</li>
-                 <li class="flex items-center gap-2"><input type="checkbox"> Toalla</li>
-                 <li class="flex items-center gap-2"><input type="checkbox"> Gafas y gorro</li>
-                 <li class="flex items-center gap-2"><input type="checkbox"> Jabón y sandalias</li>
-             </ul>
-         </div>
-     </div>
-     <!-- GYM -->
-     <div id="gym" class="tab-content">
-         <div class="card p-6">
-             <h2 class="text-xl font-bold mb-4 text-gym"><i class="fa fa-dumbbell"></i> Gimnasio</h2>
-             <p class="mb-4">Tu rutina y equipo aquí</p>
-         </div>
-     </div>
-     <!-- GUARDIA -->
-     <div id="guardia" class="tab-content">
-         <div class="card p-6">
-             <h2 class="text-xl font-bold mb-4 text-guardia"><i class="fa fa-shield"></i> Guardia</h2>
-             <p class="mb-4">Recordatorios y tareas de guardia</p>
-         </div>
-     </div>
-     <!-- CASA -->
-     <div id="casa" class="tab-content">
-         <div class="card p-6 mb-4">
-             <h2 class="text-xl font-bold mb-4 text-casa"><i class="fa fa-building"></i> Casa - Limpieza</h2>
-             <ul class="space-y-2 mb-6">
-                 <li class="flex items-center gap-2"><input type="checkbox"> Barrer casa</li>
-                 <li class="flex items-center gap-2"><input type="checkbox"> Trapear casa</li>
-                 <li class="flex items-center gap-2"><input type="checkbox"> Limpiar ventanas</li>
-                 <li class="flex items-center gap-2"><input type="checkbox"> Cocinar para la semana</li>
-                 <li class="flex items-center gap-2"><input type="checkbox"> Lavar ropa de cama (semanal)</li>
-             </ul>
-             <h3 class="font-bold mb-2">📦 Insumos de limpieza:</h3>
-             <div class="grid grid-cols-2 gap-2 text-sm">
-                 <label><input type="checkbox"> Pinol</label>
-                 <label><input type="checkbox"> Fabuloso</label>
-                 <label><input type="checkbox"> Fibras</label>
-                 <label><input type="checkbox"> Cloro</label>
-                 <label><input type="checkbox"> Jabón trastes</label>
-                 <label><input type="checkbox"> Jabón ropa</label>
-                 <label><input type="checkbox"> Jabón manos</label>
-                 <label><input type="checkbox"> Pasta dental</label>
-                 <label><input type="checkbox"> Cepillo dental</label>
-                 <label><input type="checkbox"> Aromatizante durazno</label>
+     </nav>
+     <!-- Contenido Principal -->
+     <main class="max-w-lg mx-auto p-4">
+         <!-- Pestaña INICIO -->
+         <section id="inicio" data-content class="tab-content">
+             <div class="card">
+                 <h2 class="text-xl font-bold mb-4 flex items-center">
+                     <i class="fa fa-list-ul text-primario mr-2"></i> Verificar antes de salir
+                 </h2>
+                 <div class="check-item">
+                     <input type="checkbox" id="t1" class="check-input">
+                     <label for="t1" class="cursor-pointer">Desconectar energía del negocio</label>
+                 </div>
+                 <div class="check-item">
+                     <input type="checkbox" id="t2" class="check-input">
+                     <label for="t2" class="cursor-pointer">Verificar estufa (4 comales apagados)</label>
+                 </div>
+                 <div class="check-item">
+                     <input type="checkbox" id="t3" class="check-input">
+                     <label for="t3" class="cursor-pointer">Luces y aparatos no esenciales apagados</label>
+                 </div>
              </div>
-         </div>
-     </div>
-     <!-- PAGOS -->
-     <div id="pagos" class="tab-content">
-         <div class="card p-6">
-             <h2 class="text-xl font-bold mb-4 text-pagos"><i class="fa fa-credit-card"></i> Pagos y Fechas</h2>
-             <ul class="space-y-3">
-                 <li class="flex justify-between items-center border-b pb-2">
-                     <span>Telmex (día 9) $450</span>
-                     <input type="checkbox">
-                 </li>
-                 <li class="flex justify-between items-center border-b pb-2">
-                     <span>CFE (bimestre, máx día 11)</span>
-                     <input type="checkbox">
-                 </li>
-                 <li class="flex justify-between items-center border-b pb-2">
-                     <span>Tarjeta Nu (día 17)</span>
-                     <input type="checkbox">
-                 </li>
-                 <li class="flex justify-between items-center border-b pb-2">
-                     <span>Tarjeta Klar (día 3)</span>
-                     <input type="checkbox">
-                 </li>
-                 <li class="flex justify-between items-center">
-                     <span>Natación (máx día 10) $191</span>
-                     <input type="checkbox">
-                 </li>
-             </ul>
-             <p class="mt-4 text-sm text-gray-600">🚲 Paseo de todos: Último jueves de cada mes</p>
-         </div>
-     </div>
-     <!-- JAVASCRIPT CLAVE: AQUÍ HACE QUE FUNCIONEN LAS PESTAÑAS -->
+             <div class="card bg-red-50 border-l-4 border-red-400">
+                 <h3 class="font-bold text-lg mb-2"><i class="fa fa-dumbbell mr-1"></i> 🏋️ GYM DIARIO</h3>
+                 <div class="check-item bg-white mt-2">
+                     <input type="checkbox" id="check-gym" class="check-input">
+                     <label for="check-gym" class="font-medium cursor-pointer">¡Ir al gimnasio hoy!</label>
+                 </div>
+             </div>
+             <div class="card bg-blue-50 border-l-4 border-blue-400">
+                 <h3 class="font-bold text-lg mb-2"><i class="fa fa-tint mr-1"></i> Natación</h3>
+                 <p class="text-gray-700 text-base">Miércoles y Viernes 8:00 - 9:00 AM</p>
+                 <p class="text-gray-600 text-sm mt-1">Alarma: 6:45 AM | Salida: 7:10 AM</p>
+             </div>
+             <div class="card bg-yellow-50 border-l-4 border-yellow-400">
+                 <h3 class="font-bold text-lg mb-2"><i class="fa fa-bicycle mr-1"></i> Paseo de Todos</h3>
+                 <p class="text-gray-700 text-base">Último jueves de cada mes</p>
+                 <p class="text-gray-600 text-sm mt-1">Recordatorio: 2 días antes</p>
+             </div>
+             <div class="card">
+                 <h2 class="text-xl font-bold mb-3"><i class="fa fa-sticky-note text-primario mr-2"></i> Notas Rápidas</h2>
+                 <div class="flex gap-2 mb-3">
+                     <input type="text" id="nota-input" placeholder="Escribe una nota..." class="flex-1 p-2 border border-gray-200 rounded-xl">
+                     <button id="agregar-nota" class="btn bg-primario text-white">Agregar</button>
+                 </div>
+                 <ul id="lista-notas" class="space-y-2 text-sm"></ul>
+                 <p class="text-right text-gray-500 mt-2">Total: <span id="contador-notas">0</span></p>
+             </div>
+         </section>
+         <!-- Pestaña CASA -->
+         <section id="casa" data-content class="tab-content hidden">
+             <div class="card">
+                 <h2 class="text-xl font-bold mb-4"><i class="fa fa-broom text-primario mr-2"></i> Limpieza</h2>
+                 <div class="check-item">
+                     <input type="checkbox" id="c1" class="check-input">
+                     <label for="c1" class="cursor-pointer">Barrer casa</label>
+                 </div>
+                 <div class="check-item">
+                     <input type="checkbox" id="c2" class="check-input">
+                     <label for="c2" class="cursor-pointer">Trapear casa</label>
+                 </div>
+                 <div class="check-item">
+                     <input type="checkbox" id="c3" class="check-input">
+                     <label for="c3" class="cursor-pointer">Limpiar ventanas</label>
+                 </div>
+                 <div class="check-item">
+                     <input type="checkbox" id="c4" class="check-input">
+                     <label for="c4" class="cursor-pointer">Cocinar para la semana</label>
+                 </div>
+             </div>
+             <div class="card">
+                 <h3 class="font-bold mb-3"><i class="fa fa-shopping-basket text-primario mr-2"></i> Insumos de Limpieza</h3>
+                 <div class="grid grid-cols-2 gap-2 text-sm">
+                     <div class="check-item">
+                         <input type="checkbox" id="i1" class="check-input">
+                         <label for="i1">Pinol</label>
+                     </div>
+                     <div class="check-item">
+                         <input type="checkbox" id="i2" class="check-input">
+                         <label for="i2">Fabuloso</label>
+                     </div>
+                     <div class="check-item">
+                         <input type="checkbox" id="i3" class="check-input">
+                         <label for="i3">Fibras</label>
+                     </div>
+                     <div class="check-item">
+                         <input type="checkbox" id="i4" class="check-input">
+                         <label for="i4">Cloro</label>
+                     </div>
+                     <div class="check-item">
+                         <input type="checkbox" id="i5" class="check-input">
+                         <label for="i5">Jabón trastes</label>
+                     </div>
+                     <div class="check-item">
+                         <input type="checkbox" id="i6" class="check-input">
+                         <label for="i6">Jabón ropa</label>
+                     </div>
+                     <div class="check-item">
+                         <input type="checkbox" id="i7" class="check-input">
+                         <label for="i7">Jabón manos</label>
+                     </div>
+                     <div class="check-item">
+                         <input type="checkbox" id="i8" class="check-input">
+                         <label for="i8">Pasta dental</label>
+                     </div>
+                     <div class="check-item">
+                         <input type="checkbox" id="i9" class="check-input">
+                         <label for="i9">Cepillo dental</label>
+                     </div>
+                     <div class="check-item">
+                         <input type="checkbox" id="i10" class="check-input">
+                         <label for="i10">Aromatizante durazno</label>
+                     </div>
+                 </div>
+             </div>
+             <div class="card">
+                 <h3 class="font-bold mb-3"><i class="fa fa-bed text-primario mr-2"></i> Lavandería</h3>
+                 <div class="check-item">
+                     <input type="checkbox" id="l1" class="check-input">
+                     <label for="l1" class="cursor-pointer">Lavar ropa de cama (semanal)</label>
+                 </div>
+                 <div class="pl-8 text-gray-600 text-sm mt-1">
+                     <p>- Sábanas</p>
+                     <p>- Fundas almohada</p>
+                 </div>
+             </div>
+         </section>
+         <!-- Pestaña RUTINA -->
+         <section id="rutina" data-content class="tab-content hidden">
+             <div class="card">
+                 <h2 class="text-xl font-bold mb-4">Mi Rutina Semanal</h2>
+                 <div class="space-y-3">
+                     <div class="p-3 bg-manana rounded-xl">
+                         <h3 class="font-bold">Lunes</h3>
+                         <p class="text-sm text-gray-600">Trabajo - Gym</p>
+                     </div>
+                     <div class="p-3 bg-manana rounded-xl">
+                         <h3 class="font-bold">Martes</h3>
+                         <p class="text-sm text-gray-600">Trabajo - Preparar mochila natación</p>
+                     </div>
+                     <div class="p-3 bg-manana rounded-xl">
+                         <h3 class="font-bold">Miércoles</h3>
+                         <p class="text-sm text-gray-600">Natación 8:00 AM - Guardia - Gym</p>
+                     </div>
+                     <div class="p-3 bg-manana rounded-xl">
+                         <h3 class="font-bold">Jueves</h3>
+                         <p class="text-sm text-gray-600">Trabajo - Preparar mochila natación</p>
+                     </div>
+                     <div class="p-3 bg-manana rounded-xl">
+                         <h3 class="font-bold">Viernes</h3>
+                         <p class="text-sm text-gray-600">Natación 8:00 AM - Gym</p>
+                     </div>
+                     <div class="p-3 bg-manana rounded-xl">
+                         <h3 class="font-bold">Sábado</h3>
+                         <p class="text-sm text-gray-600">Compras generales - Limpieza profunda - Gym</p>
+                     </div>
+                     <div class="p-3 bg-manana rounded-xl">
+                         <h3 class="font-bold">Domingo</h3>
+                         <p class="text-sm text-gray-600">Descanso - Preparar semana - Gym</p>
+                     </div>
+                 </div>
+             </div>
+         </section>
+         <!-- Pestaña PAGOS -->
+         <section id="pagos" data-content class="tab-content hidden">
+             <div class="card">
+                 <h2 class="text-xl font-bold mb-4"><i class="fa fa-money text-primario mr-2"></i> Pagos Mensuales</h2>
+                 
+                 <div class="check-item justify-between">
+                     <div class="flex items-center gap-3">
+                         <input type="checkbox" id="pag1" class="check-input pago">
+                         <div>
+                             <p class="font-medium">Telmex</p>
+                             <p class="text-sm text-gray-600">Día 9 - $450</p>
+                         </div>
+                     </div>
+                     <span class="text-xs px-2 py-1 bg-red-100 text-red-700 rounded-full">Pendiente</span>
+                 </div>
+                 <div class="check-item justify-between">
+                     <div class="flex items-center gap-3">
+                         <input type="checkbox" id="pag2" class="check-input pago">
+                         <div>
+                             <p class="font-medium">CFE (Luz)</p>
+                             <p class="text-sm text-gray-600">Bimestral - Máximo día 11</p>
+                         </div>
+                     </div>
+                     <span class="text-xs px-2 py-1 bg-red-100 text-red-700 rounded-full">Pendiente</span>
+                 </div>
+                 <div class="check-item justify-between">
+                     <div class="flex items-center gap-3">
+                         <input type="checkbox" id="pag3" class="check-input pago">
+                         <div>
+                             <p class="font-medium">Tarjeta Nu</p>
+                             <p class="text-sm text-gray-600">Día 17</p>
+                         </div>
+                     </div>
+                     <span class="text-xs px-2 py-1 bg-red-100 text-red-700 rounded-full">Pendiente</span>
+                 </div>
+                 <div class="check-item justify-between">
+                     <div class="flex items-center gap-3">
+                         <input type="checkbox" id="pag4" class="check-input pago">
+                         <div>
+                             <p class="font-medium">Tarjeta Klar</p>
+                             <p class="text-sm text-gray-600">Día 3</p>
+                         </div>
+                     </div>
+                     <span class="text-xs px-2 py-1 bg-red-100 text-red-700 rounded-full">Pendiente</span>
+                 </div>
+                 <div class="check-item justify-between">
+                     <div class="flex items-center gap-3">
+                         <input type="checkbox" id="pag5" class="check-input pago">
+                         <div>
+                             <p class="font-medium">Natación</p>
+                             <p class="text-sm text-gray-600">Día 10 - $191</p>
+                         </div>
+                     </div>
+                     <span class="text-xs px-2 py-1 bg-red-100 text-red-700 rounded-full">Pendiente</span>
+                 </div>
+             </div>
+         </section>
+         <!-- Pestaña CALENDARIO -->
+         <section id="calendario" data-content class="tab-content hidden">
+             <div class="card">
+                 <h2 class="text-xl font-bold mb-4 text-center" id="mes-actual"></h2>
+                 <div id="calendario-grid" class="grid grid-cols-7 gap-1 text-center text-sm">
+                     <!-- Días se generan con JS -->
+                 </div>
+                 <div class="mt-4 flex justify-between text-xs text-gray-600">
+                     <div class="flex items-center gap-1"><span class="w-3 h-3 bg-green-400 rounded-full inline-block"></span> Bien</div>
+                     <div class="flex items-center gap-1"><span class="w-3 h-3 bg-red-400 rounded-full inline-block"></span> Fallo</div>
+                     <div class="flex items-center gap-1"><span class="w-3 h-3 bg-gray-200 rounded-full inline-block"></span> Sin marcar</div>
+                 </div>
+             </div>
+         </section>
+         <!-- Pestaña COMPRAS -->
+         <section id="compras" data-content class="tab-content hidden">
+             <div class="card">
+                 <h2 class="text-xl font-bold mb-4"><i class="fa fa-shopping-basket text-primario mr-2"></i> Lista de Compras</h2>
+                 <div class="check-item">
+                     <input type="checkbox" id="com1" class="check-input">
+                     <label for="com1">Huevo</label>
+                 </div>
+                 <div class="check-item">
+                     <input type="checkbox" id="com2" class="check-input">
+                     <label for="com2">Leche</label>
+                 </div>
+                 <div class="check-item">
+                     <input type="checkbox" id="com3" class="check-input">
+                     <label for="com3">Carne</label>
+                 </div>
+                 <div class="check-item">
+                     <input type="checkbox" id="com4" class="check-input">
+                     <label for="com4">Verduras</label>
+                 </div>
+                 <div class="check-item">
+                     <input type="checkbox" id="com5" class="check-input">
+                     <label for="com5">Fruta</label>
+                 </div>
+                 <div class="check-item">
+                     <input type="checkbox" id="com6" class="check-input">
+                     <label for="com6">Pan</label>
+                 </div>
+                 <div class="mt-4 pt-3 border-t border-gray-100">
+                     <div class="flex gap-2">
+                         <input type="text" id="item-compra" placeholder="Agregar otro alimento..." class="flex-1 p-2 border border-gray-200 rounded-xl text-base">
+                         <button id="agregar-compra" class="btn bg-primario text-white"><i class="fa fa-plus"></i></button>
+                     </div>
+                 </div>
+             </div>
+             <div class="card">
+                 <h3 class="font-bold text-lg mb-3"><i class="fa fa-cutlery text-primario mr-2"></i> Menú Semanal</h3>
+                 <div class="space-y-2 text-sm">
+                     <div class="p-2 bg-gray-50 rounded-lg"><strong>Lunes:</strong> Pollo al hilo - Ingredientes: Pollo, cebolla, ajo, papa</div>
+                     <div class="p-2 bg-gray-50 rounded-lg"><strong>Martes:</strong> Pasta - Ingredientes: Pasta, tomate, carne molida, queso</div>
+                     <div class="p-2 bg-gray-50 rounded-lg"><strong>Miércoles:</strong> Pesacado - Ingredientes: Pescado, limón, sal, verduras al vapor</div>
+                     <div class="p-2 bg-gray-50 rounded-lg"><strong>Jueves:</strong> Tacos - Ingredientes: Tortillas, carne, cilantro, cebolla, limón</div>
+                     <div class="p-2 bg-gray-50 rounded-lg"><strong>Viernes:</strong> Frijoles con huevo - Ingredientes: Frijoles, huevos, queso, tortillas</div>
+                     <div class="p-2 bg-gray-50 rounded-lg"><strong>Sábado:</strong> Comida especial - Ingredientes: Según decidas</div>
+                     <div class="p-2 bg-gray-50 rounded-lg"><strong>Domingo:</strong> Caldo - Ingredientes: Carne, hueso, verduras, arroz</div>
+                 </div>
+             </div>
+         </section>
+     </main>
      <script>
-         // Fecha actual
-         const fecha = new Date();
-         const opciones = {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'};
-         document.getElementById('fecha-actual').textContent = fecha.toLocaleDateString('es-MX', opciones);
-         // LÓGICA DE PESTAÑAS (LO QUE FALTABA)
-         const botones = document.querySelectorAll('.tab-btn');
-         const secciones = document.querySelectorAll('.tab-content');
-         botones.forEach(boton => {
-             boton.addEventListener('click', () => {
-                 // Quitar activo de todos
-                 botones.forEach(b => b.classList.remove('active'));
-                 secciones.forEach(s => s.classList.remove('active'));
-                 // Activar el seleccionado
-                 boton.classList.add('active');
-                 const id = boton.getAttribute('data-tab');
-                 document.getElementById(id).classList.add('active');
+         // ==========================================
+         // FUNCIONAMIENTO DE PESTAÑAS (LO PRINCIPAL)
+         // ==========================================
+         document.addEventListener('DOMContentLoaded', function() {
+             // 1. SALUDO Y FECHA
+             const fecha = new Date();
+             const horas = fecha.getHours();
+             let saludoTxt = "¡Hola!";
+             if(horas >= 6 && horas < 12) saludoTxt = "Buenos días";
+             else if(horas >= 12 && horas < 19) saludoTxt = "Buenas tardes";
+             else saludoTxt = "Buenas noches";
+             document.getElementById('saludo').textContent = saludoTxt;
+             
+             const opcionesFecha = {weekday:'long', day:'numeric', month:'long', year:'numeric'};
+             document.getElementById('fecha-actual').textContent = fecha.toLocaleDateString('es-ES', opcionesFecha);
+             // 2. NAVEGACIÓN ENTRE PESTAÑAS
+             const botonesPestanas = document.querySelectorAll('.tab-btn');
+             const contenidos = document.querySelectorAll('.tab-content');
+             botonesPestanas.forEach(boton => {
+                 boton.addEventListener('click', function() {
+                     // Ocultar todo y quitar activo
+                     contenidos.forEach(c => c.classList.add('hidden'));
+                     botonesPestanas.forEach(b => {
+                         b.classList.remove('tab-active');
+                         b.classList.add('bg-gray-100');
+                     });
+                     // Mostrar el seleccionado
+                     this.classList.add('tab-active');
+                     this.classList.remove('bg-gray-100');
+                     const idPestana = this.getAttribute('data-tab');
+                     document.getElementById(idPestana).classList.remove('hidden');
+                     
+                     // Guardar pestaña activa
+                     localStorage.setItem('pestanaActiva', idPestana);
+                 });
              });
-         });
-         // Guardar casillas en el teléfono
-         const todosCheck = document.querySelectorAll('input[type="checkbox"]');
-         todosCheck.forEach((chk, idx) => {
-             const guardado = localStorage.getItem('chk_' + idx);
-             if (guardado === 'true') chk.checked = true;
-             chk.addEventListener('change', () => {
-                 localStorage.setItem('chk_' + idx, chk.checked);
+             // Cargar última pestaña usada
+             const ultimaPestana = localStorage.getItem('pestanaActiva');
+             if(ultimaPestana) {
+                 document.querySelector(`[data-tab="${ultimaPestana}"]`).click();
+             }
+             // 3. ALMACENAMIENTO LOCAL PARA CHECKS
+             const checks = document.querySelectorAll('input[type="checkbox"]');
+             checks.forEach(check => {
+                 // Cargar estado guardado
+                 const estado = localStorage.getItem(check.id);
+                 if(estado === 'true') check.checked = true;
+                 
+                 // Guardar al cambiar
+                 check.addEventListener('change', function() {
+                     localStorage.setItem(this.id, this.checked);
+                 });
              });
+             // 4. NOTAS RÁPIDAS
+             actualizarContadorNotas();
+             document.getElementById('agregar-nota').addEventListener('click', agregarNota);
+             document.getElementById('nota-input').addEventListener('keypress', function(e) {
+                 if(e.key === 'Enter') agregarNota();
+             });
+             function agregarNota() {
+                 const input = document.getElementById('nota-input');
+                 const texto = input.value.trim();
+                 if(!texto) return;
+                 const lista = document.getElementById('lista-notas');
+                 const li = document.createElement('li');
+                 li.className = 'flex justify-between items-center p-2 bg-gray-50 rounded-lg';
+                 li.innerHTML = `<span>${texto}</span><button class="text-red-500 text-sm borrar-nota"><i class="fa fa-trash"></i></button>`;
+                 
+                 li.querySelector('.borrar-nota').addEventListener('click', function() {
+                     li.remove();
+                     guardarNotas();
+                     actualizarContadorNotas();
+                 });
+                 lista.appendChild(li);
+                 input.value = '';
+                 guardarNotas();
+                 actualizarContadorNotas();
+             }
+             function guardarNotas() {
+                 const notas = [];
+                 document.querySelectorAll('#lista-notas li span').forEach(n => notas.push(n.textContent));
+                 localStorage.setItem('notas', JSON.stringify(notas));
+             }
+             function cargarNotas() {
+                 const guardadas = localStorage.getItem('notas');
+                 if(!guardadas) return;
+                 JSON.parse(guardadas).forEach(texto => {
+                     const lista = document.getElementById('lista-notas');
+                     const li = document.createElement('li');
+                     li.className = 'flex justify-between items-center p-2 bg-gray-50 rounded-lg';
+                     li.innerHTML = `<span>${texto}</span><button class="text-red-500 text-sm borrar-nota"><i class="fa fa-trash"></i></button>`;
+                     li.querySelector('.borrar-nota').addEventListener('click', function() {
+                         li.remove();
+                         guardarNotas();
+                         actualizarContadorNotas();
+                     });
+                     lista.appendChild(li);
+                 });
+             }
+             function actualizarContadorNotas() {
+                 document.getElementById('contador-notas').textContent = document.querySelectorAll('#lista-notas li').length;
+             }
+             // Cargar notas guardadas
+             cargarNotas();
+             // 5. CALENDARIO BÁSICO
+             generarCalendario();
+             function generarCalendario() {
+                 const hoy = new Date();
+                 const mes = hoy.getMonth();
+                 const anio = hoy.getFullYear();
+                 document.getElementById('mes-actual').textContent = 
+                     hoy.toLocaleDateString('es-ES', {month:'long', year:'numeric'}).toUpperCase();
+                 
+                 const primerDia = new Date(anio, mes, 1).getDay();
+                 const diasMes = new Date(anio, mes+1, 0).getDate();
+                 const grid = document.getElementById('calendario-grid');
+                 grid.innerHTML = '';
+                 // Encabezados días semana
+                 const diasSem = ['D','L','M','M','J','V','S'];
+                 diasSem.forEach(d => {
+                     const el = document.createElement('div');
+                     el.className = 'font-bold text-gray-500 p-2';
+                     el.textContent = d;
+                     grid.appendChild(el);
+                 });
+                 // Espacios vacíos iniciales
+                 for(let i=0; i<primerDia; i++) {
+                     const vacio = document.createElement('div');
+                     vacio.className = 'p-2';
+                     grid.appendChild(vacio);
+                 }
+                 // Días del mes
+                 for(let d=1; d<=diasMes; d++) {
+                     const diaEl = document.createElement('div');
+                     const esHoy = d === hoy.getDate();
+                     diaEl.className = `p-2 rounded-lg cursor-pointer transition-all ${esHoy ? 'ring-2 ring-primario font-bold' : 'hover:bg-gray-100'}`;
+                     diaEl.textContent = d;
+                     if(esHoy) diaEl.classList.add('bg-primario/20');
+                     grid.appendChild(diaEl);
+                 }
+             }
          });
      </script>
  </body>
