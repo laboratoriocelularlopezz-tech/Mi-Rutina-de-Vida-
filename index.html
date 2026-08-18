@@ -1,513 +1,694 @@
 <!DOCTYPE html>
- <html lang="es">
- <head>
-     <meta charset="UTF-8">
-     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-     <meta name="apple-mobile-web-app-capable" content="yes">
-     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-     <meta name="apple-mobile-web-app-title" content="Mi Rutina">
-     <title>Mi Rutina Diaria</title>
-     <script src="https://cdn.tailwindcss.com"></script>
-     <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
-     <script>
-         tailwind.config = {
-             theme: {
-                 extend: {
-                     colors: {
-                         fondo: '#F9FAFB',
-                         tarjeta: '#FFFFFF',
-                         texto: '#1F2937',
-                         primario: '#EC4899', // Rosa pastel
-                         manana: '#FFF8E6',
-                         tarde: '#E6F0FF',
-                         noche: '#F3E8FF'
-                     },
-                     fontFamily: {
-                         sans: ['Inter', 'system-ui', 'sans-serif'],
-                     },
-                 }
-             }
-         }
-     </script>
-     <style type="text/tailwindcss">
-         @layer utilities {
-             .content-auto {
-                 content-visibility: auto;
-             }
-             .tab-active {
-                 @apply bg-primario text-white shadow-md;
-             }
-             .check-item {
-                 @apply flex items-center gap-3 p-3 rounded-xl mb-2 bg-gray-50 hover:bg-gray-100 transition-all;
-             }
-             .check-input {
-                 @apply w-6 h-6 rounded border-gray-300 text-primario focus:ring-primario cursor-pointer;
-             }
-             .btn {
-                 @apply px-4 py-2 rounded-xl font-medium transition-all shadow-sm hover:shadow active:scale-95;
-             }
-             .card {
-                 @apply bg-tarjeta rounded-2xl shadow-md p-5 mb-4;
-             }
-         }
-     </style>
- </head>
- <body class="bg-fondo text-texto min-h-screen font-sans text-lg">
-     <!-- Encabezado -->
-     <header class="bg-primario/10 p-4 rounded-b-3xl shadow-sm">
-         <div class="max-w-lg mx-auto">
-             <h1 id="saludo" class="text-2xl font-bold mb-1">¡Hola!</h1>
-             <p id="fecha-actual" class="text-gray-600"></p>
-         </div>
-     </header>
-     <!-- Navegación de Pestañas -->
-     <nav class="sticky top-0 z-50 bg-fondo/95 backdrop-blur-sm shadow-sm">
-         <div class="max-w-lg mx-auto flex overflow-x-auto gap-1 p-2 scrollbar-hide">
-             <button data-tab="inicio" class="tab-btn tab-active px-4 py-2 rounded-xl whitespace-nowrap font-medium">
-                 <i class="fa fa-home mr-1"></i> Inicio
-             </button>
-             <button data-tab="casa" class="tab-btn px-4 py-2 rounded-xl whitespace-nowrap font-medium bg-gray-100">
-                 <i class="fa fa-home mr-1"></i> Casa
-             </button>
-             <button data-tab="rutina" class="tab-btn px-4 py-2 rounded-xl whitespace-nowrap font-medium bg-gray-100">
-                 <i class="fa fa-calendar-check-o mr-1"></i> Rutina
-             </button>
-             <button data-tab="pagos" class="tab-btn px-4 py-2 rounded-xl whitespace-nowrap font-medium bg-gray-100">
-                 <i class="fa fa-credit-card mr-1"></i> Pagos
-             </button>
-             <button data-tab="calendario" class="tab-btn px-4 py-2 rounded-xl whitespace-nowrap font-medium bg-gray-100">
-                 <i class="fa fa-calendar mr-1"></i> Calendario
-             </button>
-             <button data-tab="compras" class="tab-btn px-4 py-2 rounded-xl whitespace-nowrap font-medium bg-gray-100">
-                 <i class="fa fa-shopping-cart mr-1"></i> Compras
-             </button>
-         </div>
-     </nav>
-     <!-- Contenido Principal -->
-     <main class="max-w-lg mx-auto p-4">
-         <!-- Pestaña INICIO -->
-         <section id="inicio" data-content class="tab-content">
-             <div class="card">
-                 <h2 class="text-xl font-bold mb-4 flex items-center">
-                     <i class="fa fa-list-ul text-primario mr-2"></i> Verificar antes de salir
-                 </h2>
-                 <div class="check-item">
-                     <input type="checkbox" id="t1" class="check-input">
-                     <label for="t1" class="cursor-pointer">Desconectar energía del negocio</label>
-                 </div>
-                 <div class="check-item">
-                     <input type="checkbox" id="t2" class="check-input">
-                     <label for="t2" class="cursor-pointer">Verificar estufa (4 comales apagados)</label>
-                 </div>
-                 <div class="check-item">
-                     <input type="checkbox" id="t3" class="check-input">
-                     <label for="t3" class="cursor-pointer">Luces y aparatos no esenciales apagados</label>
-                 </div>
-             </div>
-             <div class="card bg-red-50 border-l-4 border-red-400">
-                 <h3 class="font-bold text-lg mb-2"><i class="fa fa-dumbbell mr-1"></i> 🏋️ GYM DIARIO</h3>
-                 <div class="check-item bg-white mt-2">
-                     <input type="checkbox" id="check-gym" class="check-input">
-                     <label for="check-gym" class="font-medium cursor-pointer">¡Ir al gimnasio hoy!</label>
-                 </div>
-             </div>
-             <div class="card bg-blue-50 border-l-4 border-blue-400">
-                 <h3 class="font-bold text-lg mb-2"><i class="fa fa-tint mr-1"></i> Natación</h3>
-                 <p class="text-gray-700 text-base">Miércoles y Viernes 8:00 - 9:00 AM</p>
-                 <p class="text-gray-600 text-sm mt-1">Alarma: 6:45 AM | Salida: 7:10 AM</p>
-             </div>
-             <div class="card bg-yellow-50 border-l-4 border-yellow-400">
-                 <h3 class="font-bold text-lg mb-2"><i class="fa fa-bicycle mr-1"></i> Paseo de Todos</h3>
-                 <p class="text-gray-700 text-base">Último jueves de cada mes</p>
-                 <p class="text-gray-600 text-sm mt-1">Recordatorio: 2 días antes</p>
-             </div>
-             <div class="card">
-                 <h2 class="text-xl font-bold mb-3"><i class="fa fa-sticky-note text-primario mr-2"></i> Notas Rápidas</h2>
-                 <div class="flex gap-2 mb-3">
-                     <input type="text" id="nota-input" placeholder="Escribe una nota..." class="flex-1 p-2 border border-gray-200 rounded-xl">
-                     <button id="agregar-nota" class="btn bg-primario text-white">Agregar</button>
-                 </div>
-                 <ul id="lista-notas" class="space-y-2 text-sm"></ul>
-                 <p class="text-right text-gray-500 mt-2">Total: <span id="contador-notas">0</span></p>
-             </div>
-         </section>
-         <!-- Pestaña CASA -->
-         <section id="casa" data-content class="tab-content hidden">
-             <div class="card">
-                 <h2 class="text-xl font-bold mb-4"><i class="fa fa-broom text-primario mr-2"></i> Limpieza</h2>
-                 <div class="check-item">
-                     <input type="checkbox" id="c1" class="check-input">
-                     <label for="c1" class="cursor-pointer">Barrer casa</label>
-                 </div>
-                 <div class="check-item">
-                     <input type="checkbox" id="c2" class="check-input">
-                     <label for="c2" class="cursor-pointer">Trapear casa</label>
-                 </div>
-                 <div class="check-item">
-                     <input type="checkbox" id="c3" class="check-input">
-                     <label for="c3" class="cursor-pointer">Limpiar ventanas</label>
-                 </div>
-                 <div class="check-item">
-                     <input type="checkbox" id="c4" class="check-input">
-                     <label for="c4" class="cursor-pointer">Cocinar para la semana</label>
-                 </div>
-             </div>
-             <div class="card">
-                 <h3 class="font-bold mb-3"><i class="fa fa-shopping-basket text-primario mr-2"></i> Insumos de Limpieza</h3>
-                 <div class="grid grid-cols-2 gap-2 text-sm">
-                     <div class="check-item">
-                         <input type="checkbox" id="i1" class="check-input">
-                         <label for="i1">Pinol</label>
-                     </div>
-                     <div class="check-item">
-                         <input type="checkbox" id="i2" class="check-input">
-                         <label for="i2">Fabuloso</label>
-                     </div>
-                     <div class="check-item">
-                         <input type="checkbox" id="i3" class="check-input">
-                         <label for="i3">Fibras</label>
-                     </div>
-                     <div class="check-item">
-                         <input type="checkbox" id="i4" class="check-input">
-                         <label for="i4">Cloro</label>
-                     </div>
-                     <div class="check-item">
-                         <input type="checkbox" id="i5" class="check-input">
-                         <label for="i5">Jabón trastes</label>
-                     </div>
-                     <div class="check-item">
-                         <input type="checkbox" id="i6" class="check-input">
-                         <label for="i6">Jabón ropa</label>
-                     </div>
-                     <div class="check-item">
-                         <input type="checkbox" id="i7" class="check-input">
-                         <label for="i7">Jabón manos</label>
-                     </div>
-                     <div class="check-item">
-                         <input type="checkbox" id="i8" class="check-input">
-                         <label for="i8">Pasta dental</label>
-                     </div>
-                     <div class="check-item">
-                         <input type="checkbox" id="i9" class="check-input">
-                         <label for="i9">Cepillo dental</label>
-                     </div>
-                     <div class="check-item">
-                         <input type="checkbox" id="i10" class="check-input">
-                         <label for="i10">Aromatizante durazno</label>
-                     </div>
-                 </div>
-             </div>
-             <div class="card">
-                 <h3 class="font-bold mb-3"><i class="fa fa-bed text-primario mr-2"></i> Lavandería</h3>
-                 <div class="check-item">
-                     <input type="checkbox" id="l1" class="check-input">
-                     <label for="l1" class="cursor-pointer">Lavar ropa de cama (semanal)</label>
-                 </div>
-                 <div class="pl-8 text-gray-600 text-sm mt-1">
-                     <p>- Sábanas</p>
-                     <p>- Fundas almohada</p>
-                 </div>
-             </div>
-         </section>
-         <!-- Pestaña RUTINA -->
-         <section id="rutina" data-content class="tab-content hidden">
-             <div class="card">
-                 <h2 class="text-xl font-bold mb-4">Mi Rutina Semanal</h2>
-                 <div class="space-y-3">
-                     <div class="p-3 bg-manana rounded-xl">
-                         <h3 class="font-bold">Lunes</h3>
-                         <p class="text-sm text-gray-600">Trabajo - Gym</p>
-                     </div>
-                     <div class="p-3 bg-manana rounded-xl">
-                         <h3 class="font-bold">Martes</h3>
-                         <p class="text-sm text-gray-600">Trabajo - Preparar mochila natación</p>
-                     </div>
-                     <div class="p-3 bg-manana rounded-xl">
-                         <h3 class="font-bold">Miércoles</h3>
-                         <p class="text-sm text-gray-600">Natación 8:00 AM - Guardia - Gym</p>
-                     </div>
-                     <div class="p-3 bg-manana rounded-xl">
-                         <h3 class="font-bold">Jueves</h3>
-                         <p class="text-sm text-gray-600">Trabajo - Preparar mochila natación</p>
-                     </div>
-                     <div class="p-3 bg-manana rounded-xl">
-                         <h3 class="font-bold">Viernes</h3>
-                         <p class="text-sm text-gray-600">Natación 8:00 AM - Gym</p>
-                     </div>
-                     <div class="p-3 bg-manana rounded-xl">
-                         <h3 class="font-bold">Sábado</h3>
-                         <p class="text-sm text-gray-600">Compras generales - Limpieza profunda - Gym</p>
-                     </div>
-                     <div class="p-3 bg-manana rounded-xl">
-                         <h3 class="font-bold">Domingo</h3>
-                         <p class="text-sm text-gray-600">Descanso - Preparar semana - Gym</p>
-                     </div>
-                 </div>
-             </div>
-         </section>
-         <!-- Pestaña PAGOS -->
-         <section id="pagos" data-content class="tab-content hidden">
-             <div class="card">
-                 <h2 class="text-xl font-bold mb-4"><i class="fa fa-money text-primario mr-2"></i> Pagos Mensuales</h2>
-                 
-                 <div class="check-item justify-between">
-                     <div class="flex items-center gap-3">
-                         <input type="checkbox" id="pag1" class="check-input pago">
-                         <div>
-                             <p class="font-medium">Telmex</p>
-                             <p class="text-sm text-gray-600">Día 9 - $450</p>
-                         </div>
-                     </div>
-                     <span class="text-xs px-2 py-1 bg-red-100 text-red-700 rounded-full">Pendiente</span>
-                 </div>
-                 <div class="check-item justify-between">
-                     <div class="flex items-center gap-3">
-                         <input type="checkbox" id="pag2" class="check-input pago">
-                         <div>
-                             <p class="font-medium">CFE (Luz)</p>
-                             <p class="text-sm text-gray-600">Bimestral - Máximo día 11</p>
-                         </div>
-                     </div>
-                     <span class="text-xs px-2 py-1 bg-red-100 text-red-700 rounded-full">Pendiente</span>
-                 </div>
-                 <div class="check-item justify-between">
-                     <div class="flex items-center gap-3">
-                         <input type="checkbox" id="pag3" class="check-input pago">
-                         <div>
-                             <p class="font-medium">Tarjeta Nu</p>
-                             <p class="text-sm text-gray-600">Día 17</p>
-                         </div>
-                     </div>
-                     <span class="text-xs px-2 py-1 bg-red-100 text-red-700 rounded-full">Pendiente</span>
-                 </div>
-                 <div class="check-item justify-between">
-                     <div class="flex items-center gap-3">
-                         <input type="checkbox" id="pag4" class="check-input pago">
-                         <div>
-                             <p class="font-medium">Tarjeta Klar</p>
-                             <p class="text-sm text-gray-600">Día 3</p>
-                         </div>
-                     </div>
-                     <span class="text-xs px-2 py-1 bg-red-100 text-red-700 rounded-full">Pendiente</span>
-                 </div>
-                 <div class="check-item justify-between">
-                     <div class="flex items-center gap-3">
-                         <input type="checkbox" id="pag5" class="check-input pago">
-                         <div>
-                             <p class="font-medium">Natación</p>
-                             <p class="text-sm text-gray-600">Día 10 - $191</p>
-                         </div>
-                     </div>
-                     <span class="text-xs px-2 py-1 bg-red-100 text-red-700 rounded-full">Pendiente</span>
-                 </div>
-             </div>
-         </section>
-         <!-- Pestaña CALENDARIO -->
-         <section id="calendario" data-content class="tab-content hidden">
-             <div class="card">
-                 <h2 class="text-xl font-bold mb-4 text-center" id="mes-actual"></h2>
-                 <div id="calendario-grid" class="grid grid-cols-7 gap-1 text-center text-sm">
-                     <!-- Días se generan con JS -->
-                 </div>
-                 <div class="mt-4 flex justify-between text-xs text-gray-600">
-                     <div class="flex items-center gap-1"><span class="w-3 h-3 bg-green-400 rounded-full inline-block"></span> Bien</div>
-                     <div class="flex items-center gap-1"><span class="w-3 h-3 bg-red-400 rounded-full inline-block"></span> Fallo</div>
-                     <div class="flex items-center gap-1"><span class="w-3 h-3 bg-gray-200 rounded-full inline-block"></span> Sin marcar</div>
-                 </div>
-             </div>
-         </section>
-         <!-- Pestaña COMPRAS -->
-         <section id="compras" data-content class="tab-content hidden">
-             <div class="card">
-                 <h2 class="text-xl font-bold mb-4"><i class="fa fa-shopping-basket text-primario mr-2"></i> Lista de Compras</h2>
-                 <div class="check-item">
-                     <input type="checkbox" id="com1" class="check-input">
-                     <label for="com1">Huevo</label>
-                 </div>
-                 <div class="check-item">
-                     <input type="checkbox" id="com2" class="check-input">
-                     <label for="com2">Leche</label>
-                 </div>
-                 <div class="check-item">
-                     <input type="checkbox" id="com3" class="check-input">
-                     <label for="com3">Carne</label>
-                 </div>
-                 <div class="check-item">
-                     <input type="checkbox" id="com4" class="check-input">
-                     <label for="com4">Verduras</label>
-                 </div>
-                 <div class="check-item">
-                     <input type="checkbox" id="com5" class="check-input">
-                     <label for="com5">Fruta</label>
-                 </div>
-                 <div class="check-item">
-                     <input type="checkbox" id="com6" class="check-input">
-                     <label for="com6">Pan</label>
-                 </div>
-                 <div class="mt-4 pt-3 border-t border-gray-100">
-                     <div class="flex gap-2">
-                         <input type="text" id="item-compra" placeholder="Agregar otro alimento..." class="flex-1 p-2 border border-gray-200 rounded-xl text-base">
-                         <button id="agregar-compra" class="btn bg-primario text-white"><i class="fa fa-plus"></i></button>
-                     </div>
-                 </div>
-             </div>
-             <div class="card">
-                 <h3 class="font-bold text-lg mb-3"><i class="fa fa-cutlery text-primario mr-2"></i> Menú Semanal</h3>
-                 <div class="space-y-2 text-sm">
-                     <div class="p-2 bg-gray-50 rounded-lg"><strong>Lunes:</strong> Pollo al hilo - Ingredientes: Pollo, cebolla, ajo, papa</div>
-                     <div class="p-2 bg-gray-50 rounded-lg"><strong>Martes:</strong> Pasta - Ingredientes: Pasta, tomate, carne molida, queso</div>
-                     <div class="p-2 bg-gray-50 rounded-lg"><strong>Miércoles:</strong> Pesacado - Ingredientes: Pescado, limón, sal, verduras al vapor</div>
-                     <div class="p-2 bg-gray-50 rounded-lg"><strong>Jueves:</strong> Tacos - Ingredientes: Tortillas, carne, cilantro, cebolla, limón</div>
-                     <div class="p-2 bg-gray-50 rounded-lg"><strong>Viernes:</strong> Frijoles con huevo - Ingredientes: Frijoles, huevos, queso, tortillas</div>
-                     <div class="p-2 bg-gray-50 rounded-lg"><strong>Sábado:</strong> Comida especial - Ingredientes: Según decidas</div>
-                     <div class="p-2 bg-gray-50 rounded-lg"><strong>Domingo:</strong> Caldo - Ingredientes: Carne, hueso, verduras, arroz</div>
-                 </div>
-             </div>
-         </section>
-     </main>
-     <script>
-         // ==========================================
-         // FUNCIONAMIENTO DE PESTAÑAS (LO PRINCIPAL)
-         // ==========================================
-         document.addEventListener('DOMContentLoaded', function() {
-             // 1. SALUDO Y FECHA
-             const fecha = new Date();
-             const horas = fecha.getHours();
-             let saludoTxt = "¡Hola!";
-             if(horas >= 6 && horas < 12) saludoTxt = "Buenos días";
-             else if(horas >= 12 && horas < 19) saludoTxt = "Buenas tardes";
-             else saludoTxt = "Buenas noches";
-             document.getElementById('saludo').textContent = saludoTxt;
-             
-             const opcionesFecha = {weekday:'long', day:'numeric', month:'long', year:'numeric'};
-             document.getElementById('fecha-actual').textContent = fecha.toLocaleDateString('es-ES', opcionesFecha);
-             // 2. NAVEGACIÓN ENTRE PESTAÑAS
-             const botonesPestanas = document.querySelectorAll('.tab-btn');
-             const contenidos = document.querySelectorAll('.tab-content');
-             botonesPestanas.forEach(boton => {
-                 boton.addEventListener('click', function() {
-                     // Ocultar todo y quitar activo
-                     contenidos.forEach(c => c.classList.add('hidden'));
-                     botonesPestanas.forEach(b => {
-                         b.classList.remove('tab-active');
-                         b.classList.add('bg-gray-100');
-                     });
-                     // Mostrar el seleccionado
-                     this.classList.add('tab-active');
-                     this.classList.remove('bg-gray-100');
-                     const idPestana = this.getAttribute('data-tab');
-                     document.getElementById(idPestana).classList.remove('hidden');
-                     
-                     // Guardar pestaña activa
-                     localStorage.setItem('pestanaActiva', idPestana);
-                 });
-             });
-             // Cargar última pestaña usada
-             const ultimaPestana = localStorage.getItem('pestanaActiva');
-             if(ultimaPestana) {
-                 document.querySelector(`[data-tab="${ultimaPestana}"]`).click();
-             }
-             // 3. ALMACENAMIENTO LOCAL PARA CHECKS
-             const checks = document.querySelectorAll('input[type="checkbox"]');
-             checks.forEach(check => {
-                 // Cargar estado guardado
-                 const estado = localStorage.getItem(check.id);
-                 if(estado === 'true') check.checked = true;
-                 
-                 // Guardar al cambiar
-                 check.addEventListener('change', function() {
-                     localStorage.setItem(this.id, this.checked);
-                 });
-             });
-             // 4. NOTAS RÁPIDAS
-             actualizarContadorNotas();
-             document.getElementById('agregar-nota').addEventListener('click', agregarNota);
-             document.getElementById('nota-input').addEventListener('keypress', function(e) {
-                 if(e.key === 'Enter') agregarNota();
-             });
-             function agregarNota() {
-                 const input = document.getElementById('nota-input');
-                 const texto = input.value.trim();
-                 if(!texto) return;
-                 const lista = document.getElementById('lista-notas');
-                 const li = document.createElement('li');
-                 li.className = 'flex justify-between items-center p-2 bg-gray-50 rounded-lg';
-                 li.innerHTML = `<span>${texto}</span><button class="text-red-500 text-sm borrar-nota"><i class="fa fa-trash"></i></button>`;
-                 
-                 li.querySelector('.borrar-nota').addEventListener('click', function() {
-                     li.remove();
-                     guardarNotas();
-                     actualizarContadorNotas();
-                 });
-                 lista.appendChild(li);
-                 input.value = '';
-                 guardarNotas();
-                 actualizarContadorNotas();
-             }
-             function guardarNotas() {
-                 const notas = [];
-                 document.querySelectorAll('#lista-notas li span').forEach(n => notas.push(n.textContent));
-                 localStorage.setItem('notas', JSON.stringify(notas));
-             }
-             function cargarNotas() {
-                 const guardadas = localStorage.getItem('notas');
-                 if(!guardadas) return;
-                 JSON.parse(guardadas).forEach(texto => {
-                     const lista = document.getElementById('lista-notas');
-                     const li = document.createElement('li');
-                     li.className = 'flex justify-between items-center p-2 bg-gray-50 rounded-lg';
-                     li.innerHTML = `<span>${texto}</span><button class="text-red-500 text-sm borrar-nota"><i class="fa fa-trash"></i></button>`;
-                     li.querySelector('.borrar-nota').addEventListener('click', function() {
-                         li.remove();
-                         guardarNotas();
-                         actualizarContadorNotas();
-                     });
-                     lista.appendChild(li);
-                 });
-             }
-             function actualizarContadorNotas() {
-                 document.getElementById('contador-notas').textContent = document.querySelectorAll('#lista-notas li').length;
-             }
-             // Cargar notas guardadas
-             cargarNotas();
-             // 5. CALENDARIO BÁSICO
-             generarCalendario();
-             function generarCalendario() {
-                 const hoy = new Date();
-                 const mes = hoy.getMonth();
-                 const anio = hoy.getFullYear();
-                 document.getElementById('mes-actual').textContent = 
-                     hoy.toLocaleDateString('es-ES', {month:'long', year:'numeric'}).toUpperCase();
-                 
-                 const primerDia = new Date(anio, mes, 1).getDay();
-                 const diasMes = new Date(anio, mes+1, 0).getDate();
-                 const grid = document.getElementById('calendario-grid');
-                 grid.innerHTML = '';
-                 // Encabezados días semana
-                 const diasSem = ['D','L','M','M','J','V','S'];
-                 diasSem.forEach(d => {
-                     const el = document.createElement('div');
-                     el.className = 'font-bold text-gray-500 p-2';
-                     el.textContent = d;
-                     grid.appendChild(el);
-                 });
-                 // Espacios vacíos iniciales
-                 for(let i=0; i<primerDia; i++) {
-                     const vacio = document.createElement('div');
-                     vacio.className = 'p-2';
-                     grid.appendChild(vacio);
-                 }
-                 // Días del mes
-                 for(let d=1; d<=diasMes; d++) {
-                     const diaEl = document.createElement('div');
-                     const esHoy = d === hoy.getDate();
-                     diaEl.className = `p-2 rounded-lg cursor-pointer transition-all ${esHoy ? 'ring-2 ring-primario font-bold' : 'hover:bg-gray-100'}`;
-                     diaEl.textContent = d;
-                     if(esHoy) diaEl.classList.add('bg-primario/20');
-                     grid.appendChild(diaEl);
-                 }
-             }
-         });
-     </script>
- </body>
- </html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Rutina y Calendario</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        fondo: '#F0F4F9',
+                        tarjeta: '#FFFFFF',
+                        texto: '#1F2937',
+                        suave: '#E2E8F0',
+                        acento: '#B8C8E0',
+                        exito: '#10B981',
+                        peligro: '#EF4444',
+                        aviso: '#F59E0B'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { transition: background-color 0.2s, color 0.2s; }
+        body { background-color: #F0F4F9; color: #1F2937; }
+        .tarjeta { background: #FFFFFF; border-radius: 1.5rem; box-shadow: 0 2px 15px rgba(0,0,0,0.05); }
+        .dia { transition: .2s; cursor: pointer; }
+        .dia:hover { transform: scale(1.05); }
+        .dia.ok { background: #D1FAE5; color: #065F46; }
+        .dia.atraso { background: #FEE2E2; color: #991B1B; }
+        .dia.aviso { background: #FEF3C7; color: #92400E; }
+        .dia.hoy { border: 3px solid #B8C8E0; font-weight: bold; }
+        .pago-pagado { background: rgba(16,185,129,0.1); border-left: 4px solid #10B981; }
+        .tachado { text-decoration: line-through; opacity: 0.6; }
+        .btn-seccion { white-space: nowrap; flex-shrink: 0; }
+        .area-texto { width: 100%; padding: 0.75rem; border: 1px solid #E2E8F0; border-radius: 0.75rem; resize: vertical; outline: none; transition: box-shadow 0.2s; }
+        .area-texto:focus { box-shadow: 0 0 0 2px rgba(184, 200, 224, 0.5); }
+    </style>
+</head>
+<body class="max-w-md mx-auto p-4 font-sans bg-fondo text-texto">
+
+    <header class="mb-6">
+        <h1 class="text-2xl font-bold text-gray-800">📅 Mi Rutina y Calendario</h1>
+        <p class="text-gray-500" id="fechaHoy"></p>
+        <div id="alertas" class="mt-3 space-y-2"></div>
+    </header>
+
+    <!-- Menú de navegación -->
+    <div class="flex gap-2 mb-6 overflow-x-auto pb-2">
+        <button data-seccion="rutina" class="btn-seccion px-4 py-2 rounded-full bg-acento text-white font-medium">Rutina</button>
+        <button data-seccion="natacion" class="btn-seccion px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium">Natación</button>
+        <button data-seccion="gym" class="btn-seccion px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium">Gym</button>
+        <button data-seccion="jueves" class="btn-seccion px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium">Guardia Jue</button>
+        <button data-seccion="domingo" class="btn-seccion px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium">Guardia Dom</button>
+        <button data-seccion="trabajo" class="btn-seccion px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium">Trabajo</button>
+        <button data-seccion="casa" class="btn-seccion px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium">Casa</button>
+        <button data-seccion="pagos" class="btn-seccion px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium">Pagos</button>
+        <button data-seccion="calendario" class="btn-seccion px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium">Calendario</button>
+        <button data-seccion="compras" class="btn-seccion px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium">Compras</button>
+        <button data-seccion="mejora" class="btn-seccion px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium">+1 Al Día</button>
+        <button data-seccion="enfoque" class="btn-seccion px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium">Enfoque</button>
+    </div>
+
+    <!-- RUTINA -->
+    <div id="rutina" class="seccion-app space-y-5">
+        <section class="tarjeta p-5">
+            <h2 class="text-xl font-semibold mb-4 flex items-center gap-2 text-gray-700"><i class="fa fa-home text-acento"></i> Revisar antes de salir</h2>
+            <div class="space-y-3">
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento tarea"> <span>Desconectar energía del negocio</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento tarea"> <span>Estufa: 4 comales apagados</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento tarea"> <span>Luces y aparatos apagados</span></label>
+            </div>
+            <button onclick="guardarDia()" class="w-full mt-4 py-2 rounded-xl bg-acento text-white font-medium">✅ Guardar día completo</button>
+        </section>
+    </div>
+
+    <!-- NATACIÓN -->
+    <div id="natacion" class="hidden seccion-app space-y-5">
+        <section class="tarjeta p-5">
+            <h2 class="text-xl font-semibold mb-3 flex items-center gap-2 text-gray-700"><i class="fa fa-tint text-blue-500"></i> Maleta de Natación</h2>
+            <p class="text-sm text-gray-500 mb-4">Miércoles y Viernes 8:00 - 9:00 AM | Alarma 6:45 AM | Salida máxima 7:10 AM</p>
+            <div class="space-y-2">
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Traje</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Gorra</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Goggles</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Aletas</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Paletas</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Toallita</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Tobillera</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Chanclas</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Toalla</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Champú</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Enjuague</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Crema</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Calzones limpios</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Playera limpia</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Candado</span></label>
+            </div>
+            <button id="limpiar-natacion" class="mt-4 w-full py-2 rounded-xl text-acento font-medium border border-acento/30 hover:bg-acento/5 transition">Limpiar lista</button>
+        </section>
+    </div>
+
+    <!-- GYM -->
+    <div id="gym" class="hidden seccion-app space-y-5">
+        <section class="tarjeta p-5">
+            <h2 class="text-xl font-semibold mb-3 flex items-center gap-2 text-gray-700"><i class="fa fa-dumbbell text-orange-500"></i> Maleta del Gym</h2>
+            <div class="space-y-2 mb-4">
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Mochila</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Candado</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Toallita</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Cilindro para gym</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Cilindro para casa</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Chamarra/Sudadera</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Gorra/Frío</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Cangurera</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Ligas</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Playera seca</span></label>
+            </div>
+            <div class="flex items-center justify-between p-4 rounded-xl mb-3 bg-gray-50">
+                <span class="font-medium">¿Me voy a bañar ahí hoy?</span>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="baño-gym" class="sr-only peer guardar-check">
+                    <div class="w-12 h-7 bg-gray-300 rounded-full peer peer-checked:bg-acento after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:after:translate-x-full"></div>
+                </label>
+            </div>
+            <div id="lista-baño" class="space-y-2 hidden">
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Toalla</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Shampoo</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Enjuague</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Jabón</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Chanclas</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Calzón limpio</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Playera limpia</span></label>
+            </div>
+            <button id="limpiar-gym" class="mt-4 w-full py-2 rounded-xl text-acento font-medium border border-acento/30 hover:bg-acento/5 transition">Limpiar lista</button>
+        </section>
+    </div>
+
+    <!-- GUARDIA JUEVES -->
+    <div id="jueves" class="hidden seccion-app space-y-5">
+        <section class="tarjeta p-5">
+            <h2 class="text-xl font-semibold mb-3 flex items-center gap-2 text-gray-700"><i class="fa fa-shield text-yellow-500"></i> Guardia del Jueves</h2>
+            <p class="text-sm text-gray-500 mb-4">7:30 AM a 12:00 PM | Llegada 7:10 AM | Despertar 6:30 AM</p>
+            <div class="space-y-2">
+                <label class="flex items-center gap-3 p-3 rounded-xl border-2 border-peligro/30 hover:bg-red-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-peligro guardar-check"><span class="font-semibold">¡LLAVES DE LA ASOCIACIÓN!</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>2 Toallas de terapia</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Herramientas</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Chamarra</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Gorra</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Buff</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Agua</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Higiene</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Luces delantera/trasera</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Bomba</span></label>
+            </div>
+            <button id="limpiar-jueves" class="mt-4 w-full py-2 rounded-xl text-acento font-medium border border-acento/30 hover:bg-acento/5 transition">Limpiar lista</button>
+        </section>
+    </div>
+
+    <!-- GUARDIA DOMINGO -->
+    <div id="domingo" class="hidden seccion-app space-y-5">
+        <section class="tarjeta p-5">
+            <h2 class="text-xl font-semibold mb-3 flex items-center gap-2 text-gray-700"><i class="fa fa-calendar-day text-purple-500"></i> Guardia del Domingo</h2>
+            <p class="text-sm text-gray-500 mb-4">3:00 PM a 9:30 PM | Preparación Sábado noche</p>
+            <div class="space-y-2">
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>2 Toallas</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Herramientas</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Chamarra</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Agua</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Higiene</span></label>
+            </div>
+            <button id="limpiar-domingo" class="mt-4 w-full py-2 rounded-xl text-acento font-medium border border-acento/30 hover:bg-acento/5 transition">Limpiar lista</button>
+        </section>
+    </div>
+
+    <!-- TRABAJO -->
+    <div id="trabajo" class="hidden seccion-app space-y-5">
+        <section class="tarjeta p-5">
+            <h2 class="text-xl font-semibold mb-4 flex items-center gap-2 text-gray-700"><i class="fa fa-briefcase text-acento"></i> Trabajo</h2>
+            <div class="space-y-2">
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>¿Hay citas?</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>¿Hay compras?</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>¿Hay pendientes?</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Checar trabajos</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Checar contestar WhatsApp's</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Llamar a clientes</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Cotización</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Otros</span></label>
+            </div>
+            <button id="limpiar-trabajo" class="mt-4 w-full py-2 rounded-xl text-acento font-medium border border-acento/30 hover:bg-acento/5 transition">Limpiar lista</button>
+        </section>
+    </div>
+
+    <!-- CASA -->
+    <div id="casa" class="hidden seccion-app space-y-5">
+        <div class="flex gap-2">
+            <button id="btn-casa-limpieza" onclick="mostrarCasa('limpieza')" class="flex-1 px-4 py-2 rounded-full text-sm font-medium bg-acento text-white">Limpieza</button>
+            <button id="btn-casa-renovacion" onclick="mostrarCasa('renovacion')" class="flex-1 px-4 py-2 rounded-full text-sm font-medium bg-gray-200 text-gray-700">Renovación</button>
+        </div>
+        <div id="casa-limpieza" class="space-y-5">
+            <section class="tarjeta p-5">
+                <h2 class="text-xl font-semibold mb-4 flex items-center gap-2 text-gray-700"><i class="fa fa-broom text-acento"></i> Tareas Diarias</h2>
+                <div class="space-y-2 mb-6">
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Hacer la cama</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Limpiar sanitario</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Recoger y ordenar cocina</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Barridita rápida a la casa</span></label>
+                </div>
+                <h3 class="text-lg font-medium mb-3 text-gray-600">Limpieza General</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Barrer casa</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Trapear casa</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Limpiar ventanas</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Tratar de cocinar para 1 semana</span></label>
+                </div>
+                <button id="limpiar-limpieza" class="mt-4 w-full py-2 rounded-xl text-acento font-medium border border-acento/30 hover:bg-acento/5 transition">Limpiar lista</button>
+
+                <button onclick="toggleAcc('acc-insumos')" class="mt-3 w-full flex items-center justify-between p-3 rounded-xl bg-gray-50 font-medium text-gray-700">
+                    <span><i class="fa fa-flask text-acento mr-2"></i>Checar insumos de limpieza</span>
+                    <i class="fa fa-chevron-down"></i>
+                </button>
+                <div id="acc-insumos" class="hidden mt-2 space-y-2">
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Pinol</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Fabuloso</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Fibras</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Cloro</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Jabón para trastes</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Jabón para ropa</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Jabón para manos</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Pasta dental</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Cepillo dental</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Aromatizante para cuarto (durazno)</span></label>
+                </div>
+
+                <button onclick="toggleAcc('acc-cama-semanal')" class="mt-3 w-full flex items-center justify-between p-3 rounded-xl bg-gray-50 font-medium text-gray-700">
+                    <span><i class="fa fa-bed text-acento mr-2"></i>Lavar ropa de cama (1 vez por semana)</span>
+                    <i class="fa fa-chevron-down"></i>
+                </button>
+                <div id="acc-cama-semanal" class="hidden mt-2 space-y-2">
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Sábanas</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Fundas de almohada</span></label>
+                </div>
+
+                <button onclick="toggleAcc('acc-lavado-mensual')" class="mt-3 w-full flex items-center justify-between p-3 rounded-xl bg-gray-50 font-medium text-gray-700">
+                    <span><i class="fa fa-calendar text-acento mr-2"></i>Lavar 1 vez cada mes</span>
+                    <i class="fa fa-chevron-down"></i>
+                </button>
+                <div id="acc-lavado-mensual" class="hidden mt-2 space-y-2">
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Colchas</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Edredones</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Cobijas</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Almohadas</span></label>
+                </div>
+            </section>
+        </div>
+        <div id="casa-renovacion" class="hidden space-y-5">
+            <section class="tarjeta p-5">
+                <h2 class="text-xl font-semibold mb-2 flex items-center gap-2 text-gray-700"><i class="fa fa-wrench text-acento"></i> Proyecto Renovación</h2>
+                <p class="text-sm text-gray-500 mb-4">Cosas por hacer</p>
+                <div class="space-y-2">
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Tirar TODO lo viejo</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Escombrar clóset recámara</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Escombrar clóset pasillo</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Escombrar mueble sala</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Limpiar paredes</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Resanar paredes</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Pintar</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Arreglar enchufes</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Poner ventilador recámara</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Cable eléctrico para pantalla</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Buscar diseño para las paredes, con IA</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Arreglar pisos</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Arreglar baño</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Arreglar cubierta cocina</span></label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Arreglar paredes cocina</span></label>
+                </div>
+                <button id="limpiar-renovacion" class="mt-4 w-full py-2 rounded-xl text-acento font-medium border border-acento/30 hover:bg-acento/5 transition">Limpiar lista</button>
+            </section>
+        </div>
+    </div>
+
+    <!-- PAGOS -->
+    <div id="pagos" class="hidden seccion-app space-y-4">
+        <h2 class="text-xl font-semibold flex items-center gap-2 text-gray-700"><i class="fa fa-money text-aviso"></i> Pagos del Mes</h2>
+        <div class="space-y-3" id="listaPagos">
+            <label class="pago flex items-center gap-3 p-3 bg-gray-50 rounded-xl cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-exito pagando" data-nom="Telmex" data-dia="9"><div class="flex-1"><div class="font-medium">Telmex - $450</div><div class="text-sm text-gray-500">Vence día 9</div></div><span class="estado font-bold text-sm text-gray-600">Pendiente</span></label>
+            <label class="pago flex items-center gap-3 p-3 bg-gray-50 rounded-xl cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-exito pagando" data-nom="CFE" data-dia="11"><div class="flex-1"><div class="font-medium">CFE (Luz)</div><div class="text-sm text-gray-500">Vence día 11</div></div><span class="estado font-bold text-sm text-gray-600">Pendiente</span></label>
+            <label class="pago flex items-center gap-3 p-3 bg-gray-50 rounded-xl cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-exito pagando" data-nom="Natación" data-dia="10"><div class="flex-1"><div class="font-medium">Natación - $191</div><div class="text-sm text-gray-500">Vence día 10</div></div><span class="estado font-bold text-sm text-gray-600">Pendiente</span></label>
+            <label class="pago flex items-center gap-3 p-3 bg-gray-50 rounded-xl cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-exito pagando" data-nom="Klar" data-dia="3"><div class="flex-1"><div class="font-medium">Tarjeta Klar</div><div class="text-sm text-gray-500">Vence día 3</div></div><span class="estado font-bold text-sm text-gray-600">Pendiente</span></label>
+            <label class="pago flex items-center gap-3 p-3 bg-gray-50 rounded-xl cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-exito pagando" data-nom="Nu" data-dia="17"><div class="flex-1"><div class="font-medium">Tarjeta Nu</div><div class="text-sm text-gray-500">Vence día 17</div></div><span class="estado font-bold text-sm text-gray-600">Pendiente</span></label>
+        </div>
+    </div>
+
+    <!-- CALENDARIO -->
+    <div id="calendario" class="hidden seccion-app space-y-5">
+        <section class="tarjeta p-5">
+            <h2 class="text-xl font-semibold mb-4 flex items-center justify-between text-gray-700">
+                <span><i class="fa fa-calendar text-acento"></i> <span id="mesAnio"></span></span>
+            </h2>
+            <div class="grid grid-cols-7 gap-2 text-center text-sm text-gray-600">
+                <div class="font-bold">D</div><div class="font-bold">L</div><div class="font-bold">M</div><div class="font-bold">M</div><div class="font-bold">J</div><div class="font-bold">V</div><div class="font-bold">S</div>
+                <div id="diasCal" class="contents"></div>
+            </div>
+            <div class="mt-6 text-sm space-y-2 border-t pt-4 text-gray-600">
+                <p class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-exito"></span> Día cumplido</p>
+                <p class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-peligro"></span> Atraso / Falta</p>
+                <p class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-aviso"></span> Vence pago</p>
+                <p class="flex items-center gap-2"><span class="w-4 h-4 rounded border-2 border-acento"></span> Hoy</p>
+            </div>
+            <div class="mt-4 p-3 bg-gray-50 rounded-xl">
+                <strong class="text-gray-700">Resumen del mes:</strong>
+                <p id="resumenMes" class="text-gray-500 text-sm mt-1"></p>
+            </div>
+        </section>
+    </div>
+
+    <!-- COMPRAS -->
+    <div id="compras" class="hidden seccion-app space-y-5">
+        <section class="tarjeta p-5">
+            <h2 class="text-xl font-semibold mb-3 flex items-center gap-2 text-gray-700"><i class="fa fa-shopping-basket text-green-500"></i> Lista de Compras</h2>
+            <div class="space-y-2">
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Huevo</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Leche</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Carne</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Verduras</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Fruta</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Pan</span></label>
+            </div>
+            <div id="listaComprasExtra" class="space-y-2 mt-2"></div>
+            <div class="flex gap-2 mt-4">
+                <input type="text" id="nuevoItemCompra" placeholder="Agregar otro alimento..." class="flex-1 p-3 border border-suave rounded-xl">
+                <button id="agregarCompra" type="button" class="px-4 rounded-xl bg-acento text-white font-medium">+</button>
+            </div>
+            <button id="limpiar-compras" class="mt-4 w-full py-2 rounded-xl text-acento font-medium border border-acento/30 hover:bg-acento/5 transition">Limpiar lista</button>
+        </section>
+        <section class="tarjeta p-5">
+            <h2 class="text-xl font-semibold mb-3 flex items-center gap-2 text-gray-700"><i class="fa fa-cutlery text-acento"></i> Menú Semanal</h2>
+            <div class="space-y-2 text-sm text-gray-600">
+                <div class="p-2 bg-gray-50 rounded-lg"><strong class="text-gray-700">Lunes:</strong> Pollo al hilo — Pollo, cebolla, ajo, papa</div>
+                <div class="p-2 bg-gray-50 rounded-lg"><strong class="text-gray-700">Martes:</strong> Pasta — Pasta, tomate, carne molida, queso</div>
+                <div class="p-2 bg-gray-50 rounded-lg"><strong class="text-gray-700">Miércoles:</strong> Pescado — Pescado, limón, sal, verduras al vapor</div>
+                <div class="p-2 bg-gray-50 rounded-lg"><strong class="text-gray-700">Jueves:</strong> Tacos — Tortillas, carne, cilantro, cebolla, limón</div>
+                <div class="p-2 bg-gray-50 rounded-lg"><strong class="text-gray-700">Viernes:</strong> Frijoles con huevo — Frijoles, huevos, queso, tortillas</div>
+                <div class="p-2 bg-gray-50 rounded-lg"><strong class="text-gray-700">Sábado:</strong> Comida especial — Según decidas</div>
+                <div class="p-2 bg-gray-50 rounded-lg"><strong class="text-gray-700">Domingo:</strong> Caldo — Carne, hueso, verduras, arroz</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- MEJORA -->
+    <div id="mejora" class="hidden seccion-app space-y-5">
+        <section class="tarjeta p-5">
+            <h2 class="text-xl font-semibold mb-4 flex items-center gap-2 text-gray-700"><i class="fa fa-star text-acento"></i> +1 Cosa de Mejora al Día</h2>
+            <p class="text-gray-500 mb-4">Tu meta: 1 logro diario para avanzar en el mes 🎯</p>
+            <textarea id="logroDiario" class="area-texto mb-4" rows="3" placeholder="Escribe aquí tu logro de hoy..."></textarea>
+            <button onclick="guardarLogro()" class="w-full py-2 rounded-xl bg-acento text-white font-medium">Guardar logro</button>
+        </section>
+    </div>
+
+    <!-- ENFOQUE -->
+    <div id="enfoque" class="hidden seccion-app space-y-5">
+        <section class="tarjeta p-5">
+            <h2 class="text-xl font-semibold mb-4 flex items-center gap-2 text-gray-700"><i class="fa fa-bullseye text-acento"></i> Enfoque de Hoy</h2>
+            <p class="text-gray-500 mb-4">¿En qué te quieres concentrar hoy?</p>
+            <textarea id="enfoqueDia" class="area-texto mb-4" rows="3" placeholder="Ej: Terminar cotización, avanzar en la cocina..."></textarea>
+            <button onclick="guardarEnfoque()" class="w-full py-2 rounded-xl bg-acento text-white font-medium">Guardar enfoque</button>
+        </section>
+    </div>
+
+    <script>
+        // --- VARIABLES PRINCIPALES ---
+        const hoy = new Date();
+        const mesActual = hoy.getMonth();
+        const anioActual = hoy.getFullYear();
+
+        // --- INICIO DE LA APP ---
+        document.addEventListener('DOMContentLoaded', () => {
+            mostrarFecha();
+            cargarDatos();
+            generarCalendario();
+            configurarNavegacion();
+            configurarLimpieza();
+            configurarCompras();
+            configurarPagos();
+            actualizarAlertas();
+            toggleBano(); // Estado inicial del interruptor de baño
+        });
+
+        // --- FECHA Y SALUDO ---
+        function mostrarFecha() {
+            const opciones = {weekday:'long', day:'numeric', month:'long', year:'numeric'};
+            document.getElementById('fechaHoy').textContent = hoy.toLocaleDateString('es-MX', opciones);
+        }
+
+        // --- NAVEGACIÓN ENTRE PESTAÑAS ---
+        function configurarNavegacion() {
+            const botones = document.querySelectorAll('[data-seccion]');
+            botones.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Ocultar todas
+                    document.querySelectorAll('.seccion-app').forEach(s => s.classList.add('hidden'));
+                    // Quitar estilo activo de todos los botones
+                    botones.forEach(b => {
+                        b.classList.remove('bg-acento','text-white');
+                        b.classList.add('bg-gray-200','text-gray-700');
+                    });
+                    // Mostrar y activar el actual
+                    const id = btn.dataset.seccion;
+                    document.getElementById(id).classList.remove('hidden');
+                    btn.classList.add('bg-acento','text-white');
+                    btn.classList.remove('bg-gray-200','text-gray-700');
+                });
+            });
+        }
+
+        // --- MOSTRAR SUBPÁGINAS DE CASA ---
+        function mostrarCasa(tipo) {
+            const limpieza = document.getElementById('casa-limpieza');
+            const renovacion = document.getElementById('casa-renovacion');
+            const btnLimp = document.getElementById('btn-casa-limpieza');
+            const btnReno = document.getElementById('btn-casa-renovacion');
+
+            if(tipo==='limpieza'){
+                limpieza.classList.remove('hidden');
+                renovacion.classList.add('hidden');
+                btnLimp.classList.add('bg-acento','text-white');
+                btnLimp.classList.remove('bg-gray-200');
+                btnReno.classList.remove('bg-acento','text-white');
+                btnReno.classList.add('bg-gray-200');
+            } else {
+                limpieza.classList.add('hidden');
+                renovacion.classList.remove('hidden');
+                btnReno.classList.add('bg-acento','text-white');
+                btnReno.classList.remove('bg-gray-200');
+                btnLimp.classList.remove('bg-acento','text-white');
+                btnLimp.classList.add('bg-gray-200');
+            }
+        }
+
+        // --- DESPLEGABLES (ACORDEONES) ---
+        function toggleAcc(idBloque) {
+            const bloque = document.getElementById(idBloque);
+            bloque.classList.toggle('hidden');
+        }
+
+        // --- INTERRUPTOR BAÑO EN GYM ---
+        document.addEventListener('change', e => {
+            if(e.target.id === 'baño-gym') toggleBano();
+        });
+        function toggleBano() {
+            const lista = document.getElementById('lista-baño');
+            const interruptor = document.getElementById('baño-gym');
+            if(interruptor.checked) lista.classList.remove('hidden');
+            else lista.classList.add('hidden');
+        }
+
+        // --- CLAVE ÚNICA POR CHECKBOX (evita choques entre pestañas con texto repetido) ---
+        function claveCheckbox(cb) {
+            const seccion = cb.closest('.seccion-app');
+            const base = seccion ? seccion.id : 'global';
+            const texto = cb.id ? cb.id : cb.parentElement.textContent.trim();
+            return base + '__' + texto;
+        }
+
+        // --- GUARDADO LOCAL (PERSISTENCIA) ---
+        function guardarDatos() {
+            const datos = {
+                checkboxes: {},
+                logro: document.getElementById('logroDiario').value,
+                enfoque: document.getElementById('enfoqueDia').value,
+                pagos: {},
+                historial: {}
+            };
+
+            // Guardar todos los checks con clave única por sección
+            document.querySelectorAll('input[type=checkbox]').forEach(cb => {
+                datos.checkboxes[claveCheckbox(cb)] = cb.checked;
+            });
+
+            // Guardar estado de pagos
+            document.querySelectorAll('.pagando').forEach(p => {
+                datos.pagos[p.dataset.nom] = p.checked;
+            });
+
+            // Conservar historial existente
+            if(localStorage.getItem('rutina_historial')){
+                datos.historial = JSON.parse(localStorage.getItem('rutina_historial'));
+            }
+
+            localStorage.setItem('rutina_datos', JSON.stringify(datos));
+        }
+
+        function cargarDatos() {
+            const guardado = localStorage.getItem('rutina_datos');
+            if(!guardado) return;
+
+            const datos = JSON.parse(guardado);
+
+            // Restaurar checks
+            if(datos.checkboxes){
+                document.querySelectorAll('input[type=checkbox]').forEach(cb => {
+                    const clave = claveCheckbox(cb);
+                    if(datos.checkboxes[clave] === true) cb.checked = true;
+                });
+            }
+
+            // Restaurar logro y enfoque
+            if(datos.logro) document.getElementById('logroDiario').value = datos.logro;
+            if(datos.enfoque) document.getElementById('enfoqueDia').value = datos.enfoque;
+
+            // Restaurar pagos
+            if(datos.pagos){
+                document.querySelectorAll('.pagando').forEach(p => {
+                    if(datos.pagos[p.dataset.nom]) {
+                        p.checked = true;
+                        p.closest('label').classList.add('pago-pagado');
+                        p.nextElementSibling.nextElementSibling.textContent = 'Pagado ✅';
+                    }
+                });
+            }
+
+            toggleBano();
+        }
+
+        // --- GUARDAR DÍA COMPLETO EN HISTORIAL ---
+        function guardarDia() {
+            const fecha = hoy.toISOString().slice(0,10);
+            const historial = JSON.parse(localStorage.getItem('rutina_historial') || '{}');
+
+            const tareas = document.querySelectorAll('.tarea');
+            const completadas = document.querySelectorAll('.tarea:checked').length;
+
+            historial[fecha] = {
+                completadas: completadas,
+                total: tareas.length,
+                logro: document.getElementById('logroDiario').value
+            };
+
+            localStorage.setItem('rutina_historial', JSON.stringify(historial));
+            alert('¡Día guardado correctamente! 📝');
+            generarCalendario();
+        }
+
+        // --- GUARDAR LOGRO Y ENFOQUE ---
+        function guardarLogro() {
+            guardarDatos();
+            alert('Logro guardado ✅');
+        }
+        function guardarEnfoque() {
+            guardarDatos();
+            alert('Enfoque guardado ✅');
+        }
+
+        // --- CALENDARIO VISUAL ---
+        function generarCalendario() {
+            const contenedor = document.getElementById('diasCal');
+            const nomMeses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+            document.getElementById('mesAnio').textContent = nomMeses[mesActual] + ' ' + anioActual;
+
+            const primerDia = new Date(anioActual, mesActual, 1).getDay();
+            const diasMes = new Date(anioActual, mesActual+1, 0).getDate();
+            const historial = JSON.parse(localStorage.getItem('rutina_historial') || '{}');
+            const pagos = Array.from(document.querySelectorAll('.pagando')).map(p => ({dia:parseInt(p.dataset.dia), nom:p.dataset.nom}));
+
+            contenedor.innerHTML = '';
+
+            for(let i=0; i<primerDia; i++){
+                const vacio = document.createElement('div');
+                contenedor.appendChild(vacio);
+            }
+
+            for(let d=1; d<=diasMes; d++){
+                const celda = document.createElement('div');
+                celda.className = 'dia flex items-center justify-center p-2 rounded-lg text-sm font-medium';
+                celda.textContent = d;
+
+                const fechaStr = `${anioActual}-${String(mesActual+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+
+                if(d === hoy.getDate()) celda.classList.add('hoy');
+
+                if(historial[fechaStr]){
+                    celda.classList.add('ok');
+                } else if(pagos.some(p => p.dia === d)){
+                    celda.classList.add('aviso');
+                }
+
+                contenedor.appendChild(celda);
+            }
+
+            actualizarResumen();
+        }
+
+        // --- RESUMEN DEL MES ---
+        function actualizarResumen() {
+            const historial = JSON.parse(localStorage.getItem('rutina_historial') || '{}');
+            const claveMes = `${anioActual}-${String(mesActual+1).padStart(2,'0')}`;
+            let diasCumplidos = 0;
+            for(const k in historial) if(k.startsWith(claveMes)) diasCumplidos++;
+            document.getElementById('resumenMes').textContent = `Días completados este mes: ${diasCumplidos}`;
+        }
+
+        // --- CONFIGURACIÓN DE PAGOS ---
+        function configurarPagos() {
+            document.querySelectorAll('.pagando').forEach(chk => {
+                chk.addEventListener('change', function(){
+                    const etiqueta = this.closest('label');
+                    const estado = etiqueta.querySelector('.estado');
+                    if(this.checked){
+                        etiqueta.classList.add('pago-pagado');
+                        estado.textContent = 'Pagado ✅';
+                    } else {
+                        etiqueta.classList.remove('pago-pagado');
+                        estado.textContent = 'Pendiente';
+                    }
+                    guardarDatos();
+                });
+            });
+        }
+
+        // --- COMPRAS DINÁMICAS ---
+        function configurarCompras() {
+            document.getElementById('agregarCompra').addEventListener('click', agregarItemCompra);
+            document.getElementById('nuevoItemCompra').addEventListener('keypress', e => {
+                if(e.key==='Enter') agregarItemCompra();
+            });
+        }
+        function agregarItemCompra() {
+            const val = document.getElementById('nuevoItemCompra').value.trim();
+            if(!val) return;
+            const cont = document.getElementById('listaComprasExtra');
+            const div = document.createElement('label');
+            div.className = 'flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer';
+            div.innerHTML = `<input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>${val}</span>`;
+            cont.appendChild(div);
+            document.getElementById('nuevoItemCompra').value='';
+            guardarDatos();
+        }
+
+        // --- BOTONES DE LIMPIEZA DE LISTAS ---
+        function configurarLimpieza() {
+            const mapeo = {
+                'limpiar-natacion': '#natacion .guardar-check',
+                'limpiar-gym': '#gym .guardar-check',
+                'limpiar-jueves': '#jueves .guardar-check',
+                'limpiar-domingo': '#domingo .guardar-check',
+                'limpiar-trabajo': '#trabajo .guardar-check',
+                'limpiar-limpieza': '#casa-limpieza .guardar-check',
+                'limpiar-renovacion': '#casa-renovacion .guardar-check',
+                'limpiar-compras': '#compras .guardar-check'
+            };
+
+            for(const id in mapeo){
+                const btn = document.getElementById(id);
+                if(btn){
+                    btn.addEventListener('click', () => {
+                        document.querySelectorAll(mapeo[id]).forEach(cb => cb.checked=false);
+                        guardarDatos();
+                        alert('Lista limpiada 🧹');
+                    });
+                }
+            }
+        }
+
+        // --- ACTUALIZAR ALERTAS Y RECORDATORIOS ---
+        function actualizarAlertas() {
+            const caja = document.getElementById('alertas');
+            let html = '';
+            const diaSemana = hoy.getDay();
+
+            if(diaSemana === 2 || diaSemana === 4){
+                html += `<div class="p-3 bg-blue-50 border border-blue-200 rounded-xl text-sm text-blue-800">💡 Recuerda: Mañana hay Natación, prepara tu maleta.</div>`;
+            }
+
+            const ultimoJueves = new Date(anioActual, mesActual, 32 - (new Date(anioActual, mesActual, 32).getDay() + 3)%7);
+            const dosAntes = new Date(ultimoJueves); dosAntes.setDate(dosAntes.getDate()-2);
+            if(hoy.toDateString() === dosAntes.toDateString()){
+                html += `<div class="p-3 bg-green-50 border border-green-200 rounded-xl text-sm text-green-800">🚲 ¡Ojo! En 2 días es el Paseo de Todos (ciclista).</div>`;
+            }
+
+            caja.innerHTML = html;
+        }
+
+        // --- GUARDAR AL CAMBIAR CUALQUIER CHECKBOX ---
+        document.addEventListener('change', e => {
+            if(e.target.matches('input[type=checkbox]')) guardarDatos();
+        });
+
+    <    </script>
+</b<¬</body>
+</htm</html>
