@@ -58,6 +58,7 @@
         <button data-seccion="domingo" class="btn-seccion px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium">Guardia Dom</button>
         <button data-seccion="trabajo" class="btn-seccion px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium">Trabajo</button>
         <button data-seccion="casa" class="btn-seccion px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium">Casa</button>
+        <button data-seccion="taller" class="btn-seccion px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium">Taller</button>
         <button data-seccion="pagos" class="btn-seccion px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium">Pagos</button>
         <button data-seccion="calendario" class="btn-seccion px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium">Calendario</button>
         <button data-seccion="compras" class="btn-seccion px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium">Compras</button>
@@ -74,7 +75,25 @@
                 <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento tarea"> <span>Estufa: 4 comales apagados</span></label>
                 <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento tarea"> <span>Luces y aparatos apagados</span></label>
             </div>
-            <button onclick="guardarDia()" class="w-full mt-4 py-2 rounded-xl bg-acento text-white font-medium">✅ Guardar día completo</button>
+            <p class="text-xs text-gray-400 mt-3">Esta lista y todas las demás se guardan solas y se reinician automáticamente cada día.</p>
+        </section>
+
+        <section class="tarjeta p-5">
+            <h2 class="text-xl font-semibold mb-4 flex items-center gap-2 text-gray-700"><i class="fa fa-th-large text-acento"></i> Accesos Rápidos</h2>
+            <div class="grid grid-cols-3 gap-3">
+                <div onclick="mostrarSeccion('natacion')" class="flex flex-col items-center gap-2 p-3 rounded-xl bg-gray-50 hover:bg-gray-100 cursor-pointer active:scale-95 transition"><i class="fa fa-tint text-blue-500 text-2xl"></i><span class="text-xs font-medium text-gray-700 text-center">Natación</span></div>
+                <div onclick="mostrarSeccion('gym')" class="flex flex-col items-center gap-2 p-3 rounded-xl bg-gray-50 hover:bg-gray-100 cursor-pointer active:scale-95 transition"><i class="fa fa-dumbbell text-orange-500 text-2xl"></i><span class="text-xs font-medium text-gray-700 text-center">Gym</span></div>
+                <div onclick="mostrarSeccion('jueves')" class="flex flex-col items-center gap-2 p-3 rounded-xl bg-gray-50 hover:bg-gray-100 cursor-pointer active:scale-95 transition"><i class="fa fa-shield text-yellow-500 text-2xl"></i><span class="text-xs font-medium text-gray-700 text-center">Guardia Jue</span></div>
+                <div onclick="mostrarSeccion('domingo')" class="flex flex-col items-center gap-2 p-3 rounded-xl bg-gray-50 hover:bg-gray-100 cursor-pointer active:scale-95 transition"><i class="fa fa-calendar-day text-purple-500 text-2xl"></i><span class="text-xs font-medium text-gray-700 text-center">Guardia Dom</span></div>
+                <div onclick="mostrarSeccion('trabajo')" class="flex flex-col items-center gap-2 p-3 rounded-xl bg-gray-50 hover:bg-gray-100 cursor-pointer active:scale-95 transition"><i class="fa fa-briefcase text-acento text-2xl"></i><span class="text-xs font-medium text-gray-700 text-center">Trabajo</span></div>
+                <div onclick="mostrarSeccion('casa')" class="flex flex-col items-center gap-2 p-3 rounded-xl bg-gray-50 hover:bg-gray-100 cursor-pointer active:scale-95 transition"><i class="fa fa-broom text-acento text-2xl"></i><span class="text-xs font-medium text-gray-700 text-center">Casa</span></div>
+                <div onclick="mostrarSeccion('taller')" class="flex flex-col items-center gap-2 p-3 rounded-xl bg-gray-50 hover:bg-gray-100 cursor-pointer active:scale-95 transition"><i class="fa fa-cogs text-acento text-2xl"></i><span class="text-xs font-medium text-gray-700 text-center">Taller</span></div>
+                <div onclick="mostrarSeccion('pagos')" class="flex flex-col items-center gap-2 p-3 rounded-xl bg-gray-50 hover:bg-gray-100 cursor-pointer active:scale-95 transition"><i class="fa fa-money text-aviso text-2xl"></i><span class="text-xs font-medium text-gray-700 text-center">Pagos</span></div>
+                <div onclick="mostrarSeccion('calendario')" class="flex flex-col items-center gap-2 p-3 rounded-xl bg-gray-50 hover:bg-gray-100 cursor-pointer active:scale-95 transition"><i class="fa fa-calendar text-acento text-2xl"></i><span class="text-xs font-medium text-gray-700 text-center">Calendario</span></div>
+                <div onclick="mostrarSeccion('compras')" class="flex flex-col items-center gap-2 p-3 rounded-xl bg-gray-50 hover:bg-gray-100 cursor-pointer active:scale-95 transition"><i class="fa fa-shopping-basket text-green-500 text-2xl"></i><span class="text-xs font-medium text-gray-700 text-center">Compras</span></div>
+                <div onclick="mostrarSeccion('mejora')" class="flex flex-col items-center gap-2 p-3 rounded-xl bg-gray-50 hover:bg-gray-100 cursor-pointer active:scale-95 transition"><i class="fa fa-star text-acento text-2xl"></i><span class="text-xs font-medium text-gray-700 text-center">+1 Al Día</span></div>
+                <div onclick="mostrarSeccion('enfoque')" class="flex flex-col items-center gap-2 p-3 rounded-xl bg-gray-50 hover:bg-gray-100 cursor-pointer active:scale-95 transition"><i class="fa fa-bullseye text-acento text-2xl"></i><span class="text-xs font-medium text-gray-700 text-center">Enfoque</span></div>
+            </div>
         </section>
     </div>
 
@@ -180,6 +199,18 @@
     <!-- TRABAJO -->
     <div id="trabajo" class="hidden seccion-app space-y-5">
         <section class="tarjeta p-5">
+            <h2 class="text-xl font-semibold mb-3 flex items-center gap-2 text-gray-700"><i class="fa fa-list-ol text-acento"></i> Pendientes de Hoy</h2>
+            <p class="text-sm text-gray-500 mb-3">Escribe lo que traes pendiente (se guarda en el historial y se limpia mañana)</p>
+            <div class="space-y-2">
+                <div class="flex items-center gap-2"><span class="text-gray-400 font-bold w-5">1.</span><input type="text" class="pendiente-input flex-1 p-2 border border-suave rounded-xl" placeholder="Ej: Centro de carga de Juanito"></div>
+                <div class="flex items-center gap-2"><span class="text-gray-400 font-bold w-5">2.</span><input type="text" class="pendiente-input flex-1 p-2 border border-suave rounded-xl" placeholder="Pendiente 2"></div>
+                <div class="flex items-center gap-2"><span class="text-gray-400 font-bold w-5">3.</span><input type="text" class="pendiente-input flex-1 p-2 border border-suave rounded-xl" placeholder="Pendiente 3"></div>
+                <div class="flex items-center gap-2"><span class="text-gray-400 font-bold w-5">4.</span><input type="text" class="pendiente-input flex-1 p-2 border border-suave rounded-xl" placeholder="Pendiente 4"></div>
+                <div class="flex items-center gap-2"><span class="text-gray-400 font-bold w-5">5.</span><input type="text" class="pendiente-input flex-1 p-2 border border-suave rounded-xl" placeholder="Pendiente 5"></div>
+            </div>
+        </section>
+
+        <section class="tarjeta p-5">
             <h2 class="text-xl font-semibold mb-4 flex items-center gap-2 text-gray-700"><i class="fa fa-briefcase text-acento"></i> Trabajo</h2>
             <div class="space-y-2">
                 <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>¿Hay citas?</span></label>
@@ -279,8 +310,29 @@
                     <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Arreglar paredes cocina</span></label>
                 </div>
                 <button id="limpiar-renovacion" class="mt-4 w-full py-2 rounded-xl text-acento font-medium border border-acento/30 hover:bg-acento/5 transition">Limpiar lista</button>
+                <label class="block mt-4 mb-2 font-medium text-gray-700 text-sm">¿Qué avanzaste hoy en la renovación?</label>
+                <textarea id="renovacionNota" class="area-texto" rows="2" placeholder="Ej: Lavé paredes para resanar"></textarea>
+                <p class="text-xs text-gray-400 mt-1">Esta nota se guarda permanentemente con la fecha de hoy.</p>
             </section>
         </div>
+    </div>
+
+    <!-- TALLER -->
+    <div id="taller" class="hidden seccion-app space-y-5">
+        <section class="tarjeta p-5">
+            <h2 class="text-xl font-semibold mb-2 flex items-center gap-2 text-gray-700"><i class="fa fa-cogs text-acento"></i> Proyecto Taller</h2>
+            <p class="text-sm text-gray-500 mb-4">Cosas por hacer</p>
+            <div class="space-y-2">
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Tirar lo que no sirve</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Organizar herramientas</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Limpiar mesa de trabajo</span></label>
+                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><input type="checkbox" class="w-6 h-6 rounded accent-acento guardar-check"><span>Checar inventario de materiales</span></label>
+            </div>
+            <button id="limpiar-taller" class="mt-4 w-full py-2 rounded-xl text-acento font-medium border border-acento/30 hover:bg-acento/5 transition">Limpiar lista</button>
+            <label class="block mt-4 mb-2 font-medium text-gray-700 text-sm">¿Qué avanzaste hoy en el taller?</label>
+            <textarea id="tallerNota" class="area-texto" rows="2" placeholder="Ej: Organicé las herramientas del cajón"></textarea>
+            <p class="text-xs text-gray-400 mt-1">Esta nota se guarda permanentemente con la fecha de hoy.</p>
+        </section>
     </div>
 
     <!-- PAGOS -->
@@ -315,6 +367,8 @@
                 <strong class="text-gray-700">Resumen del mes:</strong>
                 <p id="resumenMes" class="text-gray-500 text-sm mt-1"></p>
             </div>
+            <p class="text-xs text-gray-400 mt-3 text-center">Toca un día para ver el detalle</p>
+            <div id="detalleDia" class="hidden mt-4 p-4 bg-gray-50 rounded-xl"></div>
         </section>
     </div>
 
@@ -378,7 +432,9 @@
         const anioActual = hoy.getFullYear();
 
         // --- INICIO DE LA APP ---
+        let huboRollover = false;
         document.addEventListener('DOMContentLoaded', () => {
+            revisarNuevoDia();
             mostrarFecha();
             cargarDatos();
             generarCalendario();
@@ -386,6 +442,7 @@
             configurarLimpieza();
             configurarCompras();
             configurarPagos();
+            configurarNotasLibres();
             actualizarAlertas();
             toggleBano(); // Estado inicial del interruptor de baño
         });
@@ -396,25 +453,65 @@
             document.getElementById('fechaHoy').textContent = hoy.toLocaleDateString('es-MX', opciones);
         }
 
+        // --- FECHA EN FORMATO YYYY-MM-DD USANDO HORA LOCAL ---
+        function fechaISO(f) {
+            return `${f.getFullYear()}-${String(f.getMonth()+1).padStart(2,'0')}-${String(f.getDate()).padStart(2,'0')}`;
+        }
+
         // --- NAVEGACIÓN ENTRE PESTAÑAS ---
-        function configurarNavegacion() {
-            const botones = document.querySelectorAll('[data-seccion]');
-            botones.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    // Ocultar todas
-                    document.querySelectorAll('.seccion-app').forEach(s => s.classList.add('hidden'));
-                    // Quitar estilo activo de todos los botones
-                    botones.forEach(b => {
-                        b.classList.remove('bg-acento','text-white');
-                        b.classList.add('bg-gray-200','text-gray-700');
-                    });
-                    // Mostrar y activar el actual
-                    const id = btn.dataset.seccion;
-                    document.getElementById(id).classList.remove('hidden');
-                    btn.classList.add('bg-acento','text-white');
-                    btn.classList.remove('bg-gray-200','text-gray-700');
-                });
+        function mostrarSeccion(id) {
+            document.querySelectorAll('.seccion-app').forEach(s => s.classList.add('hidden'));
+            document.querySelectorAll('[data-seccion]').forEach(b => {
+                b.classList.remove('bg-acento','text-white');
+                b.classList.add('bg-gray-200','text-gray-700');
             });
+            document.getElementById(id).classList.remove('hidden');
+            const btn = document.querySelector(`[data-seccion="${id}"]`);
+            if(btn){
+                btn.classList.add('bg-acento','text-white');
+                btn.classList.remove('bg-gray-200','text-gray-700');
+            }
+        }
+        function configurarNavegacion() {
+            document.querySelectorAll('[data-seccion]').forEach(btn => {
+                btn.addEventListener('click', () => mostrarSeccion(btn.dataset.seccion));
+            });
+        }
+
+        // --- REVISAR SI EMPEZÓ UN DÍA NUEVO (GUARDAR AYER Y REINICIAR HOY) ---
+        function revisarNuevoDia() {
+            const hoyStr = fechaISO(hoy);
+            const ultima = localStorage.getItem('rutina_ultimaFecha');
+            if(ultima && ultima !== hoyStr){
+                const datosAnteriores = JSON.parse(localStorage.getItem('rutina_datos') || '{}');
+                guardarSnapshotDia(ultima, datosAnteriores);
+                localStorage.removeItem('rutina_datos');
+                reiniciarListasDiarias();
+                huboRollover = true;
+            }
+            localStorage.setItem('rutina_ultimaFecha', hoyStr);
+        }
+
+        // --- GUARDAR LO DEL DÍA ANTERIOR EN EL HISTORIAL ---
+        const SECCIONES_DIARIAS = ['rutina','natacion','gym','jueves','domingo','trabajo','casa-limpieza','casa-renovacion','taller'];
+        function guardarSnapshotDia(fecha, datos) {
+            const historial = JSON.parse(localStorage.getItem('rutina_historial') || '{}');
+            const actividades = {};
+            SECCIONES_DIARIAS.forEach(sec => {
+                const claves = Object.keys(datos.checkboxes || {}).filter(k => k.startsWith(sec + '__'));
+                if(claves.length){
+                    actividades[sec] = claves.every(k => datos.checkboxes[k] === true);
+                }
+            });
+            const entrada = historial[fecha] || {};
+            entrada.actividades = actividades;
+            if(datos.renovacionNota && datos.renovacionNota.trim()) entrada.renovacion = datos.renovacionNota.trim();
+            if(datos.tallerNota && datos.tallerNota.trim()) entrada.taller = datos.tallerNota.trim();
+            if(datos.pendientes && datos.pendientes.some(p => p && p.trim())) entrada.pendientes = datos.pendientes;
+            if(datos.logro && datos.logro.trim()) entrada.logro = datos.logro.trim();
+            if(datos.enfoque && datos.enfoque.trim()) entrada.enfoque = datos.enfoque.trim();
+            historial[fecha] = entrada;
+            localStorage.setItem('rutina_historial', JSON.stringify(historial));
         }
 
         // --- MOSTRAR SUBPÁGINAS DE CASA ---
@@ -460,20 +557,22 @@
 
         // --- CLAVE ÚNICA POR CHECKBOX (evita choques entre pestañas con texto repetido) ---
         function claveCheckbox(cb) {
-            const seccion = cb.closest('.seccion-app');
-            const base = seccion ? seccion.id : 'global';
+            const contenedor = cb.closest('#casa-limpieza, #casa-renovacion') || cb.closest('.seccion-app');
+            const base = contenedor ? contenedor.id : 'global';
             const texto = cb.id ? cb.id : cb.parentElement.textContent.trim();
             return base + '__' + texto;
         }
 
-        // --- GUARDADO LOCAL (PERSISTENCIA) ---
+        // --- GUARDADO LOCAL (PERSISTENCIA DEL DÍA EN CURSO) ---
         function guardarDatos() {
             const datos = {
                 checkboxes: {},
                 logro: document.getElementById('logroDiario').value,
                 enfoque: document.getElementById('enfoqueDia').value,
-                pagos: {},
-                historial: {}
+                renovacionNota: document.getElementById('renovacionNota').value,
+                tallerNota: document.getElementById('tallerNota').value,
+                pendientes: Array.from(document.querySelectorAll('.pendiente-input')).map(i => i.value),
+                pagos: {}
             };
 
             // Guardar todos los checks con clave única por sección
@@ -485,11 +584,6 @@
             document.querySelectorAll('.pagando').forEach(p => {
                 datos.pagos[p.dataset.nom] = p.checked;
             });
-
-            // Conservar historial existente
-            if(localStorage.getItem('rutina_historial')){
-                datos.historial = JSON.parse(localStorage.getItem('rutina_historial'));
-            }
 
             localStorage.setItem('rutina_datos', JSON.stringify(datos));
         }
@@ -508,9 +602,16 @@
                 });
             }
 
-            // Restaurar logro y enfoque
+            // Restaurar textos libres
             if(datos.logro) document.getElementById('logroDiario').value = datos.logro;
             if(datos.enfoque) document.getElementById('enfoqueDia').value = datos.enfoque;
+            if(datos.renovacionNota) document.getElementById('renovacionNota').value = datos.renovacionNota;
+            if(datos.tallerNota) document.getElementById('tallerNota').value = datos.tallerNota;
+            if(datos.pendientes){
+                document.querySelectorAll('.pendiente-input').forEach((inp, i) => {
+                    if(datos.pendientes[i]) inp.value = datos.pendientes[i];
+                });
+            }
 
             // Restaurar pagos
             if(datos.pagos){
@@ -526,26 +627,14 @@
             toggleBano();
         }
 
-        // --- GUARDAR DÍA COMPLETO EN HISTORIAL ---
-        function guardarDia() {
-            const fecha = hoy.toISOString().slice(0,10);
-            const historial = JSON.parse(localStorage.getItem('rutina_historial') || '{}');
-
-            const tareas = document.querySelectorAll('.tarea');
-            const completadas = document.querySelectorAll('.tarea:checked').length;
-
-            historial[fecha] = {
-                completadas: completadas,
-                total: tareas.length,
-                logro: document.getElementById('logroDiario').value
-            };
-
-            localStorage.setItem('rutina_historial', JSON.stringify(historial));
-            alert('¡Día guardado correctamente! 📝');
-            generarCalendario();
+        // --- GUARDAR TEXTOS LIBRES AL ESCRIBIR ---
+        function configurarNotasLibres() {
+            document.querySelectorAll('#logroDiario, #enfoqueDia, #renovacionNota, #tallerNota, .pendiente-input').forEach(el => {
+                el.addEventListener('input', guardarDatos);
+            });
         }
 
-        // --- GUARDAR LOGRO Y ENFOQUE ---
+        // --- GUARDAR LOGRO Y ENFOQUE (feedback al usuario) ---
         function guardarLogro() {
             guardarDatos();
             alert('Logro guardado ✅');
@@ -556,6 +645,25 @@
         }
 
         // --- CALENDARIO VISUAL ---
+        const NOMBRES_ACTIVIDAD = {
+            'rutina': 'Rutina antes de salir',
+            'natacion': 'Natación 🏊',
+            'gym': 'Gym 🏋️',
+            'jueves': 'Guardia Jueves 🛡️',
+            'domingo': 'Guardia Domingo 🛡️',
+            'trabajo': 'Trabajo (checklist) 💼',
+            'casa-limpieza': 'Casa - Limpieza 🧹',
+            'casa-renovacion': 'Casa - Renovación 🔨',
+            'taller': 'Taller (checklist) 🛠️'
+        };
+
+        function diaTieneActividad(info) {
+            if(!info) return false;
+            const algunaHecha = info.actividades && Object.values(info.actividades).some(v => v);
+            return algunaHecha || !!info.renovacion || !!info.taller || !!info.logro || !!info.enfoque ||
+                   (info.pendientes && info.pendientes.some(p => p && p.trim()));
+        }
+
         function generarCalendario() {
             const contenedor = document.getElementById('diasCal');
             const nomMeses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -565,6 +673,7 @@
             const diasMes = new Date(anioActual, mesActual+1, 0).getDate();
             const historial = JSON.parse(localStorage.getItem('rutina_historial') || '{}');
             const pagos = Array.from(document.querySelectorAll('.pagando')).map(p => ({dia:parseInt(p.dataset.dia), nom:p.dataset.nom}));
+            const hoyStr = fechaISO(hoy);
 
             contenedor.innerHTML = '';
 
@@ -579,19 +688,67 @@
                 celda.textContent = d;
 
                 const fechaStr = `${anioActual}-${String(mesActual+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+                const info = historial[fechaStr];
 
-                if(d === hoy.getDate()) celda.classList.add('hoy');
+                if(fechaStr === hoyStr) celda.classList.add('hoy');
 
-                if(historial[fechaStr]){
+                if(diaTieneActividad(info)){
                     celda.classList.add('ok');
                 } else if(pagos.some(p => p.dia === d)){
                     celda.classList.add('aviso');
+                } else if(fechaStr < hoyStr){
+                    celda.classList.add('atraso');
                 }
+
+                celda.addEventListener('click', () => mostrarDetalleDia(fechaStr, d));
 
                 contenedor.appendChild(celda);
             }
 
             actualizarResumen();
+        }
+
+        // --- DETALLE DE UN DÍA AL TOCARLO ---
+        function mostrarDetalleDia(fecha, diaNum) {
+            const historial = JSON.parse(localStorage.getItem('rutina_historial') || '{}');
+            const info = historial[fecha];
+            const caja = document.getElementById('detalleDia');
+
+            let html = `<h3 class="font-semibold text-gray-700 mb-2">Día ${diaNum}</h3>`;
+
+            if(!diaTieneActividad(info)){
+                html += `<p class="text-gray-500 text-sm">Sin registro ese día.</p>`;
+            } else {
+                html += '<ul class="text-sm space-y-1 text-gray-600">';
+                for(const key in NOMBRES_ACTIVIDAD){
+                    if(info.actividades && key in info.actividades){
+                        html += `<li>${NOMBRES_ACTIVIDAD[key]}: ${info.actividades[key] ? '✅' : '—'}</li>`;
+                    }
+                }
+                html += '</ul>';
+
+                if(info.renovacion) html += `<div class="mt-2 p-2 bg-white rounded-lg text-sm"><strong>🔨 Renovación:</strong> ${info.renovacion}</div>`;
+                if(info.taller) html += `<div class="mt-2 p-2 bg-white rounded-lg text-sm"><strong>🛠️ Taller:</strong> ${info.taller}</div>`;
+                if(info.pendientes && info.pendientes.some(p => p && p.trim())){
+                    html += `<div class="mt-2 p-2 bg-white rounded-lg text-sm"><strong>📋 Pendientes de trabajo:</strong><br>` +
+                        info.pendientes.filter(p => p && p.trim()).map((p,i) => `${i+1}. ${p}`).join('<br>') + `</div>`;
+                }
+                if(info.logro) html += `<div class="mt-2 p-2 bg-white rounded-lg text-sm"><strong>⭐ Logro:</strong> ${info.logro}</div>`;
+                if(info.enfoque) html += `<div class="mt-2 p-2 bg-white rounded-lg text-sm"><strong>🎯 Enfoque:</strong> ${info.enfoque}</div>`;
+            }
+
+            caja.innerHTML = html;
+            caja.classList.remove('hidden');
+        }
+
+        // --- REINICIAR TODAS LAS LISTAS DIARIAS (AL EMPEZAR UN DÍA NUEVO) ---
+        function reiniciarListasDiarias() {
+            document.querySelectorAll('.guardar-check, .tarea').forEach(cb => cb.checked = false);
+            document.getElementById('logroDiario').value = '';
+            document.getElementById('enfoqueDia').value = '';
+            document.getElementById('renovacionNota').value = '';
+            document.getElementById('tallerNota').value = '';
+            document.querySelectorAll('.pendiente-input').forEach(inp => inp.value = '');
         }
 
         // --- RESUMEN DEL MES ---
@@ -650,6 +807,7 @@
                 'limpiar-trabajo': '#trabajo .guardar-check',
                 'limpiar-limpieza': '#casa-limpieza .guardar-check',
                 'limpiar-renovacion': '#casa-renovacion .guardar-check',
+                'limpiar-taller': '#taller .guardar-check',
                 'limpiar-compras': '#compras .guardar-check'
             };
 
@@ -670,6 +828,10 @@
             const caja = document.getElementById('alertas');
             let html = '';
             const diaSemana = hoy.getDay();
+
+            if(huboRollover){
+                html += `<div class="p-3 bg-green-50 border border-green-200 rounded-xl text-sm text-green-800">✅ Se guardó tu día anterior en el historial y se reinició todo para hoy.</div>`;
+            }
 
             if(diaSemana === 2 || diaSemana === 4){
                 html += `<div class="p-3 bg-blue-50 border border-blue-200 rounded-xl text-sm text-blue-800">💡 Recuerda: Mañana hay Natación, prepara tu maleta.</div>`;
